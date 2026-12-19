@@ -729,3 +729,7 @@ textarea.input { resize: vertical; }
   .pie-marca .logo.grande .marca { font-size: 2.4rem; }
   .footer nav ul { gap: 8px 20px; }
 }
+
+/* mapa más chico */
+.seccion-mapa .mapa iframe { height: 280px; }
+@media (max-width: 639px) { .seccion-mapa .mapa iframe { height: 220px; } }
