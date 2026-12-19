@@ -45,6 +45,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ul { list-style: none; }
 ::selection { background: var(--primary); color: #111; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* lo que tiene "hidden" no se muestra nunca, aunque otra regla le dé display */
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 200; background: var(--primary); color: #111; padding: 8px 16px; }
