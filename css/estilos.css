@@ -736,3 +736,10 @@ textarea.input { resize: vertical; }
 /* mapa: tamaño intermedio */
 .seccion-mapa .mapa iframe { height: 350px; }
 @media (max-width: 639px) { .seccion-mapa .mapa iframe { height: 270px; } }
+/* mapa cuadrado, con la dirección al costado */
+.seccion-mapa:not([hidden]) { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 768px) { .seccion-mapa:not([hidden]) { grid-template-columns: 1fr minmax(0, 420px); } }
+.seccion-mapa .mapa-cabecera { flex-direction: column; align-items: flex-start; margin-bottom: 0; }
+.seccion-mapa .mapa { width: 100%; max-width: 420px; aspect-ratio: 1 / 1; justify-self: end; }
+.seccion-mapa .mapa iframe { width: 100%; height: 100%; }
+@media (max-width: 767px) { .seccion-mapa .mapa { justify-self: stretch; max-width: none; } .seccion-mapa .mapa-cabecera .btn { width: auto; } }
