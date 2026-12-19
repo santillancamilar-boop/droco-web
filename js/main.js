@@ -7,7 +7,7 @@
   "use strict";
   document.documentElement.classList.add("js");
 
-  var CATEGORIAS = { policial: "Línea policial", laboral: "Línea laboral" };
+  var CATEGORIAS = { policial: "Línea policial", industrial: "Línea industrial" };
   var COLORES = {
     negro: "#111111", gris: "#7a7a7a", "marrón": "#6b4423", marron: "#6b4423", suela: "#b07a3c",
     habano: "#a8692e", camel: "#c19a6b", arena: "#cdb891", beige: "#d8c3a5", azul: "#1f3a68",
@@ -67,9 +67,8 @@
       '<div class="info">' +
         '<p class="cat">' + esc(p.tipo || "Calzado") + "</p>" +
         "<h3>" + esc(p.nombre) + "</h3>" +
-        '<p class="codigo">Cód. ' + esc(p.codigo) + "</p>" +
         (colores ? '<ul class="colores" aria-label="Colores disponibles">' + colores + "</ul>" : "") +
-        '<p class="precio-card">' + precioTexto(p.precio) + '</p><p class="mayor-card">Por mayor: consultar</p>' +
+        '<p class="precio-card">' + precioTexto(p.precio) + "</p>" +
         '<span class="ver"><span>Ver producto</span><span>' + ICONO_FLECHA + "</span></span>" +
       "</div></a>";
   }
@@ -311,7 +310,7 @@
       ? '<a class="btn-borde version" href="producto.html?m=' + encodeURIComponent(p.version.slug) + '">' + esc(p.version.texto) + "</a>" : "";
     var mayor =
       '<div class="caja-mayor">' +
-        '<p class="caja-mayor-titulo display">¿Comprás por mayor?</p>' +
+        '<p class="caja-mayor-titulo display">¿Necesitás cantidad?</p>' +
         '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando talles y cantidades.</p>' +
         '<a class="btn btn-mayor" href="' + linkMayor(p) + '">' + ICONO_WA + " Consultar precio por mayor</a>" +
       "</div>";
@@ -590,7 +589,7 @@
     if (!form) return;
     var E = window.EMPRESA || {};
     var productos = productosActivos();
-    var cont = $("#cot-items"), preview = $("#cot-preview"), totalEl = $("#cot-total");
+    var cont = $("#cot-items"), totalEl = $("#cot-total");
     var CLAVE = "droco-cotizacion";
 
     lista(E.mediosDePago).forEach(function (m) { $("#cot-pago").insertAdjacentHTML("beforeend", '<option>' + esc(m) + "</option>"); });
@@ -699,7 +698,6 @@
     function actualizar() {
       var items = leerItems();
       var m = armarMensaje(items, nro);
-      preview.innerHTML = aHtml(m.texto);
       totalEl.innerHTML = "Total: <strong>" + m.total + (m.total === 1 ? " par" : " pares") + "</strong> en " + m.validos + (m.validos === 1 ? " modelo" : " modelos");
       guardar(items);
     }

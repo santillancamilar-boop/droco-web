@@ -23,19 +23,19 @@
   <div class="barra-superior"><div class="container"></div></div>
   <div class="container nav">
     <a href="index.html" class="logo" aria-label="DROCO S.R.L. — Inicio"><img src="img/logo.svg" alt="" width="64" height="40"><span class="logo-texto"><span class="display marca">DROCO</span><span class="display srl">S.R.L.</span></span></a>
-    <nav class="menu" aria-label="Principal"><a href="index.html" class="activo" aria-current="page">Inicio</a><a href="catalogo.html">Catálogo</a><a href="cotizacion.html">Precio por mayor</a><a href="contacto.html">Contacto</a></nav>
+    <nav class="menu" aria-label="Principal"><a href="index.html" class="activo" aria-current="page">Inicio</a><a href="catalogo.html">Catálogo</a><a href="cotizacion.html">Cotización</a><a href="contacto.html">Contacto</a></nav>
     <div class="nav-acciones">
       <button type="button" class="icon-btn btn-buscar" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
       <button type="button" class="icon-btn hamburguesa" aria-label="Abrir menú" aria-expanded="false"><svg class="icono-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icono-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
   </div>
   <div class="panel-buscar"><div><form action="catalogo.html" method="get" role="search"><input class="input" type="search" name="q" placeholder="Buscar por nombre o código…" aria-label="Buscar productos"><button class="btn" type="submit">Buscar</button></form></div></div>
-  <div class="menu-movil"><div><nav class="container" aria-label="Menú móvil"><a href="index.html" class="activo" aria-current="page">Inicio</a><a href="catalogo.html">Catálogo</a><a href="cotizacion.html">Precio por mayor</a><a href="contacto.html">Contacto</a></nav></div></div>
+  <div class="menu-movil"><div><nav class="container" aria-label="Menú móvil"><a href="index.html" class="activo" aria-current="page">Inicio</a><a href="catalogo.html">Catálogo</a><a href="cotizacion.html">Cotización</a><a href="contacto.html">Contacto</a></nav></div></div>
 </header>
 <main id="contenido">
 <div class="aviso" hidden></div>
 <section class="hero">
-  <div class="hero-fondo" aria-hidden="true"><img src="img/hero.jpg" alt=""></div>
+  <div class="hero-fondo"><picture><source media="(max-width: 767px)" srcset="img/portada-celu.webp"><img src="img/portada.webp" alt="Borcego Elite premium de DROCO sobre una cornisa de hormigón" fetchpriority="high"></picture></div>
   <div class="franjas" aria-hidden="true"><span></span><span></span></div>
   <div class="container hero-grid">
     <div>
@@ -46,7 +46,6 @@
         <a href="#por-mayor" class="btn-borde btn-mayorista">Consultar precio por mayor</a>
       </div>
     </div>
-    <div class="hero-foto anim-subir d1"><img src="img/portada-bota.webp" alt="Borcego Elite premium de DROCO" width="921" height="1100" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -58,9 +57,11 @@
       <p class="seccion-mayor-texto">Los precios publicados en la web son <strong>por unidad</strong>. Si querés comprar por cantidad, <strong>el precio por mayor se consulta por WhatsApp</strong>: contanos qué modelos, talles y cantidades necesitás y te pasamos el presupuesto.</p>
       <p class="seccion-mayor-envios" data-envios-texto></p>
     </div>
-    <a href="cotizacion.html" data-mayorista class="btn btn-mayor btn-mayor-grande"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 9.44 9.45c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.32 11.32 0 0 0 5.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05"/></svg> Consultar precio por mayor</a>
+    <a href="cotizacion.html" data-mayorista class="btn btn-mayor btn-mayor-grande"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 9.44 9.45c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.32 11.32 0 0 0 5.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05"/></svg> Pedir cotización</a>
   </div>
 </section>
+
+
 
 <section class="container lineas">
   <a href="policial.html" class="linea card revelar">
@@ -68,16 +69,16 @@
     <div class="linea-texto">
       <h2 class="display"><span class="chico">Línea</span><span class="grande">Policial</span></h2>
       <span class="rayas" aria-hidden="true"></span>
-      <p>Resistencia y funcionalidad.</p>
+      <p>Borcegos, botines y zapatos para el servicio diario.</p>
       <span class="btn-borde">Ver modelos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
     </div>
   </a>
-  <a href="laboral.html" class="linea card revelar">
-    <div class="linea-foto"><img src="img/linea-laboral.jpg" alt="Zapato premium y botín suela PVC de la línea laboral" loading="lazy"></div>
+  <a href="industrial.html" class="linea card revelar">
+    <div class="linea-foto"><img src="img/linea-industrial.jpg" alt="Botín suela PVC con punta de acero de la línea industrial" loading="lazy"></div>
     <div class="linea-texto">
-      <h2 class="display"><span class="chico">Línea</span><span class="grande">Laboral</span></h2>
+      <h2 class="display"><span class="chico">Línea</span><span class="grande">Industrial</span></h2>
       <span class="rayas" aria-hidden="true"></span>
-      <p>Diseñados para el trabajo diario.</p>
+      <p>Punta de acero y suela PVC para la obra y la planta.</p>
       <span class="btn-borde">Ver modelos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
     </div>
   </a>
@@ -130,7 +131,7 @@
   <div class="footer-franjas" aria-hidden="true"><span></span><span></span></div>
   <div class="container footer-grid">
     <div><a href="index.html" class="logo grande" aria-label="DROCO S.R.L. — Inicio"><img src="img/logo.svg" alt="" width="64" height="40"><span class="logo-texto"><span class="display marca">DROCO</span><span class="display srl">S.R.L.</span></span></a><p class="lema">Tradición y compromiso en calzado profesional.</p></div>
-    <nav aria-label="Pie de página"><ul><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="cotizacion.html">Precio por mayor</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+    <nav aria-label="Pie de página"><ul><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="cotizacion.html">Cotización</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
   </div>
   <p class="copy">© <span data-anio>2026</span> DROCO S.R.L. Todos los derechos reservados.</p>
 </footer>

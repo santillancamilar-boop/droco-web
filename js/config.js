@@ -15,7 +15,7 @@ var EMPRESA = {
   horario: null,    // ej: "Lunes a viernes de 8 a 17 h"
 
   // Texto de la barra negra de arriba de todo (al lado del WhatsApp)
-  barraSuperior: "Calzado policial y laboral",
+  barraSuperior: "Calzado policial e industrial",
 
   // Aviso amarillo debajo del menú (null = no se muestra)
   // ej: "Venta a fuerzas de seguridad con credencial."

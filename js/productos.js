@@ -4,7 +4,7 @@
    Para agregar uno: copiá un bloque { ... }, pegalo y cambiá los datos.
    - slug: la dirección de la ficha (minúsculas y guiones, sin repetir).
      Ej: "borcego-apolo" → producto.html?m=borcego-apolo
-   - categoria: "policial" o "laboral" (la línea donde aparece)
+   - categoria: "policial" o "industrial" (la línea donde aparece en el inicio)
    - tipo: "Borcego", "Botín", "Zapato"... (filtro "Tipo" del catálogo)
    - fotos: rutas dentro de img/productos/ (la primera es la principal)
    - colores: si lo dejás vacío, no se pide color al agregar al pedido
@@ -38,7 +38,7 @@ var PRODUCTOS = [
     nombre: "Zapato premium",
     slug: "zapato-premium",
     codigo: "ART-ZAP-PREM",
-    categoria: "laboral",
+    categoria: "policial",
     tipo: "Zapato",
     descripcion: "Base PU, sistema que no necesita costura. Cuero flor. Cocido y pegado p/ cuero.",
     fotos: ["img/productos/zapato-premium.webp"],
@@ -147,7 +147,7 @@ var PRODUCTOS = [
     nombre: "Botín suela PVC",
     slug: "botin-suela-pvc",
     codigo: "ART-BOT-PVC",
-    categoria: "laboral",
+    categoria: "industrial",
     tipo: "Botín",
     descripcion: "Cuero descarne pegado. Punta acero.",
     fotos: ["img/productos/botin-suela-pvc.webp"],
@@ -165,7 +165,7 @@ var PRODUCTOS = [
     nombre: "Botín premium",
     slug: "botin-premium",
     codigo: "ART-BOT-PREM",
-    categoria: "laboral",
+    categoria: "policial",
     tipo: "Botín",
     descripcion: "Base de PU sin necesidad de costura, con cuero flor, cocido y pegado para mayor resistencia.",
     fotos: ["img/productos/botin-premium.webp"],
