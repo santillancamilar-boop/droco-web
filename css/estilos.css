@@ -673,18 +673,19 @@ textarea.input { resize: vertical; }
 .seccion-mapa .mapa iframe { display: block; width: 100%; height: 420px; border: 0; filter: grayscale(.2) contrast(1.05); }
 @media (max-width: 639px) { .seccion-mapa .mapa iframe { height: 320px; } .mapa-cabecera .btn { width: 100%; } }
 
-/* ---------- Línea alrededor de cada borcego (sigue la forma del recorte) ---------- */
-:root { --contorno: rgba(255,255,255,.75); }
+/* ---------- Recuadro de cada modelo: borde que se ilumina en amarillo ---------- */
+.producto-card { border: 1px solid rgba(255,255,255,.16); transition: transform .3s, border-color .3s, box-shadow .3s, background-color .3s; }
+.producto-card .foto { border-bottom: 1px solid rgba(255,255,255,.08); transition: border-color .3s; }
+.producto-card:hover, .producto-card:focus-visible, .producto-card:active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), 0 10px 30px -8px rgba(245,196,0,.35);
+}
+.producto-card:hover .foto, .producto-card:focus-visible .foto, .producto-card:active .foto { border-bottom-color: rgba(245,196,0,.45); }
+.galeria-principal { border: 1px solid rgba(255,255,255,.16); }
+.miniaturas button.activa { outline-color: var(--primary); }
+
+/* Borcego: brillo de luz suave para despegarlo del fondo (sin línea dura) */
 .producto-card .foto img,
 .galeria-principal img {
-  filter:
-    drop-shadow(1.5px 0 0 var(--contorno)) drop-shadow(-1.5px 0 0 var(--contorno))
-    drop-shadow(0 1.5px 0 var(--contorno)) drop-shadow(0 -1.5px 0 var(--contorno))
-    drop-shadow(0 14px 14px rgba(0,0,0,.55)) brightness(1.08);
-}
-.producto-card:hover .foto img { --contorno: var(--primary); }
-.miniaturas img, .cot-item-foto, .carrito-item img {
-  filter:
-    drop-shadow(1px 0 0 var(--contorno)) drop-shadow(-1px 0 0 var(--contorno))
-    drop-shadow(0 1px 0 var(--contorno)) drop-shadow(0 -1px 0 var(--contorno)) brightness(1.08);
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(255,255,255,.08)) drop-shadow(0 14px 14px rgba(0,0,0,.55)) brightness(1.08);
 }
