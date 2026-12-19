@@ -6,13 +6,13 @@
 var EMPRESA = {
   // WhatsApp: código de país + área + número, SIN signos ni espacios.
   // Ejemplo de formato (no es real): "5491100000000"
-  whatsapp: "5491159828558",
+  whatsapp: "5491138726502",
   // Cómo se muestra el número en la barra de arriba. Ej: "11 1234-5678"
-  telefono: "11 5982-8558",
+  telefono: "11 3872-6502",
 
-  email: null,      // ej: "ventas@droco.com.ar"
+  email: "drocoseguridad@gmail.com",      // ej: "ventas@droco.com.ar"
   direccion: "W. de Tata 5314, B1678CSW Caseros, Provincia de Buenos Aires",  // ej: "Calle 123, Localidad, Buenos Aires" (también se usa para el mapa)
-  horario: null,    // ej: "Lunes a viernes de 8 a 17 h"
+  horario: "Lunes a viernes de 8 a 14 h",    // ej: "Lunes a viernes de 8 a 17 h"
 
   // Texto de la barra negra de arriba de todo (al lado del WhatsApp)
   barraSuperior: "Calzado policial e industrial",
