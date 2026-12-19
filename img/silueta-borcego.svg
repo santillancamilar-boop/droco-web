@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#F5C400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- silueta simple de borcego (caña alta, cordones, suela con tacos) -->
+  <path d="M38 12h34l2 52c10 4 22 8 30 14 6 5 8 12 6 18H14c-3-6-2-12 2-16l8-6 6-10z" fill="#2a2a2c"/>
+  <path d="M38 12h34"/>
+  <path d="M40 26h10M41 36h10M42 46h10M43 56h10"/>
+  <path d="M14 96h96" stroke-width="5"/>
+  <path d="M20 104h8M38 104h8M56 104h8M74 104h8M92 104h8" stroke-width="5"/>
+</svg>

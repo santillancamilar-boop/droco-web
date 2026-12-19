@@ -616,7 +616,8 @@
       var sel = $(".cot-modelo", fila);
       function armarTalles() {
         var p = buscar(sel.value), caja = $(".cot-talles", fila), foto = $(".cot-item-foto", fila);
-        foto.src = p && lista(p.fotos)[0] ? lista(p.fotos)[0] : ""; foto.hidden = !foto.src;
+        foto.src = p && lista(p.fotos)[0] ? lista(p.fotos)[0] : "img/silueta-borcego.svg";
+        foto.classList.toggle("silueta", !p);
         if (!p) { caja.innerHTML = '<p class="cot-vacio">Elegí un modelo para cargar los talles.</p>'; actualizar(); return; }
         var talles = ordenarTalles(lista(p.talles));
         if (!talles.length) talles = ["Único"];
