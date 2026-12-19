@@ -338,12 +338,12 @@
             (p.stock ? '<p class="stock">' + esc(p.stock) + "</p>" : "") +
             '<div class="ficha-detalles">' + datos + "</div>" +
             mayor +
-            '<div class="ficha-condiciones">' +
-              '<div data-pagos hidden><h2>Medios de pago</h2><ul></ul></div>' +
-              '<div data-condiciones hidden><h2>Envíos y condiciones</h2><ul></ul></div>' +
-            "</div>" +
             '<a class="btn-wa btn-wa-secundario" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar por WhatsApp</a>" +
           "</div>" +
+        "</div>" +
+        '<div class="ficha-condiciones">' +
+          '<div data-pagos hidden><h2>Medios de pago</h2><ul></ul></div>' +
+          '<div data-condiciones hidden><h2>Envíos y condiciones</h2><ul></ul></div>' +
         "</div>" +
         (activos.length > 1 ? '<nav class="anterior-siguiente" aria-label="Otros productos">' +
           '<a href="producto.html?m=' + encodeURIComponent(anterior.slug) + '"><small>← Anterior</small>' + esc(anterior.nombre) + "</a>" +

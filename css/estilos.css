@@ -763,3 +763,18 @@ textarea.input { resize: vertical; }
 .ficha-detalles:empty { display: none; }
 .ficha-detalles .dato:first-child { margin-top: 0; }
 .cot-talles-grilla.ancha { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+/* cuadro grande de pagos (izq.) y envíos (der.) debajo de la ficha */
+.ficha-condiciones { grid-template-columns: 1fr 1fr; gap: 0; margin-top: 36px; padding: 0; font-size: .95rem; }
+.ficha-condiciones > div { padding: 26px 30px; }
+.ficha-condiciones > div + div { border-left: 1px solid var(--border); }
+.ficha-condiciones h2 { font-size: .85rem; color: var(--primary); font-weight: 600; }
+@media (max-width: 767px) {
+  .ficha-condiciones { grid-template-columns: 1fr; }
+  .ficha-condiciones > div { padding: 20px; }
+  .ficha-condiciones > div + div { border-left: 0; border-top: 1px solid var(--border); }
+}
+.ficha-condiciones { margin-bottom: 20px; }
+@media (min-width: 768px) {
+  .ficha { align-items: start; }
+  .ficha > div:first-child { position: sticky; top: 100px; }
+}
