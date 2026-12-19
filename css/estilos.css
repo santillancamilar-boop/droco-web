@@ -708,3 +708,4 @@ textarea.input { resize: vertical; }
 }
 .hero > .franjas { display: none; }
 @media (max-width: 767px) { .hero-grid { padding-bottom: 330px; } }
+.nota-contacto { margin: 0; }
