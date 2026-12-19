@@ -778,3 +778,4 @@ textarea.input { resize: vertical; }
   .ficha { align-items: start; }
   .ficha > div:first-child { position: sticky; top: 100px; }
 }
+@media (min-width: 1024px) { .menu { gap: 52px; } .menu a { font-size: 1rem; } }
