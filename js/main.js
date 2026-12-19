@@ -577,7 +577,9 @@
     if (mapa) {
       if (E.direccion) {
         mapa.hidden = false;
-        $("iframe", mapa).src = "https://www.google.com/maps?q=" + encodeURIComponent(E.direccion) + "&output=embed";
+        var ifr = $("iframe", mapa), q = encodeURIComponent(E.direccion);
+        if (!ifr.src) ifr.src = "https://www.google.com/maps?q=" + q + "&z=16&output=embed";
+        var ir = $("#como-llegar"); if (ir) ir.href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
       } else mapa.hidden = true;
     }
   }

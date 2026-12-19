@@ -11,7 +11,7 @@ var EMPRESA = {
   telefono: "11 5982-8558",
 
   email: null,      // ej: "ventas@droco.com.ar"
-  direccion: null,  // ej: "Calle 123, Localidad, Buenos Aires" (también se usa para el mapa)
+  direccion: "W. de Tata 5314, B1678CSW Caseros, Provincia de Buenos Aires",  // ej: "Calle 123, Localidad, Buenos Aires" (también se usa para el mapa)
   horario: null,    // ej: "Lunes a viernes de 8 a 17 h"
 
   // Texto de la barra negra de arriba de todo (al lado del WhatsApp)
@@ -24,7 +24,7 @@ var EMPRESA = {
   // Medios de pago (se muestran en el carrito y en el inicio). Vacío = no se muestran.
   // ej: ["Efectivo", "Transferencia bancaria", "Mercado Pago"]
   mediosDePago: [
-    "Efectivo en el local",
+    "Efectivo en la fábrica",
     "Tarjeta de crédito y débito",
     "Mercado Pago (link de pago / QR)",
     "Transferencia bancaria"
