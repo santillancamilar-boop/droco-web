@@ -672,3 +672,19 @@ textarea.input { resize: vertical; }
 .seccion-mapa .mapa { padding: 0; overflow: hidden; border-radius: 6px; }
 .seccion-mapa .mapa iframe { display: block; width: 100%; height: 420px; border: 0; filter: grayscale(.2) contrast(1.05); }
 @media (max-width: 639px) { .seccion-mapa .mapa iframe { height: 320px; } .mapa-cabecera .btn { width: 100%; } }
+
+/* ---------- Línea alrededor de cada borcego (sigue la forma del recorte) ---------- */
+:root { --contorno: rgba(255,255,255,.75); }
+.producto-card .foto img,
+.galeria-principal img {
+  filter:
+    drop-shadow(1.5px 0 0 var(--contorno)) drop-shadow(-1.5px 0 0 var(--contorno))
+    drop-shadow(0 1.5px 0 var(--contorno)) drop-shadow(0 -1.5px 0 var(--contorno))
+    drop-shadow(0 14px 14px rgba(0,0,0,.55)) brightness(1.08);
+}
+.producto-card:hover .foto img { --contorno: var(--primary); }
+.miniaturas img, .cot-item-foto, .carrito-item img {
+  filter:
+    drop-shadow(1px 0 0 var(--contorno)) drop-shadow(-1px 0 0 var(--contorno))
+    drop-shadow(0 1px 0 var(--contorno)) drop-shadow(0 -1px 0 var(--contorno)) brightness(1.08);
+}

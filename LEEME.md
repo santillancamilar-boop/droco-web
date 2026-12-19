@@ -38,8 +38,6 @@ Lo que quede en `null` o vacío no se muestra (en Contacto se ve "[A completar]"
 ### Otros textos
 | Qué | Dónde |
 |---|---|
-| Historia de la empresa | `empresa.html` (recuadro "[Texto a completar]") |
-| Beneficios (Calidad, Fabricación nacional, etc.) | Bloque "beneficios" en `index.html` y `empresa.html` |
 | Foto grande del inicio | Reemplazar `img/hero.jpg` (mismo nombre) |
 | Fotos de las tarjetas Policial / Laboral | Reemplazar `img/linea-policial.jpg` y `img/linea-laboral.jpg` |
 | Colores del sitio | Arriba de todo en `css/estilos.css` |
