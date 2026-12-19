@@ -29,7 +29,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 49500, // en el carrito de Segudab figura 49900
+    precio: 49500,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: false,
     activo: true
@@ -65,7 +65,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 66900, // en el carrito de Segudab figura 59900
+    precio: 66900,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -83,7 +83,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 69900, // en el carrito de Segudab figura 61900
+    precio: 69900,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -101,7 +101,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 63900, // en el carrito de Segudab figura 55900
+    precio: 63900,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -119,7 +119,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 66900, // en el carrito de Segudab figura 69000
+    precio: 66900,
     stock: "Stock a confirmar según talle y cantidad.",
     version: { slug: "borcego-apolo-eco", texto: "♻️ Ver versión ecológica" },
     destacado: true,
@@ -138,7 +138,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 43500, // en el carrito de Segudab figura 35000
+    precio: 43500,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: false,
     activo: true
@@ -156,7 +156,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 29500, // en el carrito de Segudab figura 24900
+    precio: 29500,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: false,
     activo: true
@@ -192,7 +192,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 53900, // en el carrito de Segudab figura 49000
+    precio: 53900,
     stock: "Stock a confirmar.",
     version: { slug: "borcego-apolo", texto: "Ver versión estándar" },
     destacado: false,
