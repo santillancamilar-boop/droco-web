@@ -603,8 +603,9 @@
     lista(E.mediosDePago).forEach(function (m) { $("#cot-pago").insertAdjacentHTML("beforeend", '<option>' + esc(m) + "</option>"); });
 
     function opcionesModelos(sel) {
-      return '<option value="">Elegí un modelo</option>' + productos.map(function (p) {
-        return '<option value="' + esc(p.slug) + '"' + (p.slug === sel ? " selected" : "") + ">" + esc(p.nombre) + " — " + esc(p.codigo) + "</option>";
+      var orden = productos.slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre, "es", { numeric: true }); });
+      return '<option value="">Elegí un modelo</option>' + orden.map(function (p) {
+        return '<option value="' + esc(p.slug) + '"' + (p.slug === sel ? " selected" : "") + ">" + esc(p.nombre) + "</option>";
       }).join("");
     }
     function buscar(slug) { return productos.filter(function (p) { return p.slug === slug; })[0]; }
@@ -629,10 +630,8 @@
         if (!p) { caja.innerHTML = '<p class="cot-vacio">Elegí un modelo para cargar los talles.</p>'; actualizar(); return; }
         var talles = ordenarTalles(lista(p.talles)), porColor = false, cols = lista(p.colores);
         var nombreT = esCalzado(p) ? "talle" : "medida";
-        if (!esCalzado(p) && cols.length > 1 && talles.length) {
-          talles = [].concat.apply([], cols.map(function (c) { return talles.map(function (t) { return c + " · " + t; }); }));
-          nombreT = "color y medida";
-        } else if (!talles.length && cols.length) { talles = cols; porColor = true; nombreT = "color"; }
+        if (!esCalzado(p)) { armarCombos(p, caja, talles, cols); cantidades = null; actualizar(); return; }
+        if (!talles.length && cols.length) { talles = cols; porColor = true; nombreT = "color"; }
         if (!talles.length) talles = ["Único"];
         caja.innerHTML = '<span class="label">Cantidad por ' + nombreT + '</span><div class="cot-talles-grilla' + (esCalzado(p) ? "" : " ancha") + '">' + talles.map(function (t) {
           var v = cantidades && cantidades[t] ? cantidades[t] : "";
@@ -640,6 +639,45 @@
         }).join("") + "</div>";
         cantidades = null;
         actualizar();
+      }
+      // Cintos y accesorios: elegir color y medida en listas, con su cantidad
+      function armarCombos(p, caja, medidas, cols) {
+        var variosColores = cols.length > 1;
+        function opts(arr, v, ph) { return '<option value="">' + ph + "</option>" + arr.map(function (x) { return '<option' + (x === v ? " selected" : "") + ">" + esc(x) + "</option>"; }).join(""); }
+        function filaCombo(color, medida, cant) {
+          return '<div class="cot-combo">' +
+            (variosColores ? '<select class="input cot-combo-color" aria-label="Color">' + opts(cols, color, "Color") + "</select>" : "") +
+            (medidas.length ? '<select class="input cot-combo-medida" aria-label="Medida">' + opts(medidas, medida, "Medida") + "</select>" : "") +
+            '<input class="input cot-combo-cant" type="number" min="0" inputmode="numeric" placeholder="Cant." aria-label="Cantidad" value="' + (cant || "") + '">' +
+            '<button type="button" class="cot-combo-quitar" aria-label="Quitar">✕</button></div>';
+        }
+        var inicial = [];
+        if (cantidades) Object.keys(cantidades).forEach(function (k) {
+          var partes = k.split(" · "), c = variosColores ? partes[0] : "", m = variosColores ? (partes[1] || "") : partes[0];
+          inicial.push(filaCombo(c, m, cantidades[k]));
+        });
+        if (!inicial.length) inicial.push(filaCombo(variosColores ? "" : "", "", ""));
+        caja.innerHTML = '<span class="label">Elegí ' + (variosColores ? "color, " : "") + (medidas.length ? "medida " : "") + 'y cantidad</span>' +
+          '<div class="cot-combos">' + inicial.join("") + "</div>" +
+          '<button type="button" class="cot-combo-mas">+ Agregar otro ' + (variosColores ? "color o medida" : "medida") + "</button>";
+        var lista_ = $(".cot-combos", caja);
+        function claves() {
+          $$(".cot-combo", lista_).forEach(function (r) {
+            var c = $(".cot-combo-color", r), m = $(".cot-combo-medida", r), inp = $(".cot-combo-cant", r);
+            var listo = (!c || c.value) && (!m || m.value);
+            var k = [c ? c.value : "", m ? m.value : ""].filter(Boolean).join(" · ") || (cols[0] || "Único");
+            if (listo) inp.setAttribute("data-talle", k); else inp.removeAttribute("data-talle");
+            r.classList.toggle("incompleta", !listo && (parseInt(inp.value, 10) || 0) > 0);
+          });
+        }
+        caja.addEventListener("input", claves);
+        caja.addEventListener("change", function () { claves(); actualizar(); });
+        caja.addEventListener("click", function (e) {
+          if (e.target.closest(".cot-combo-mas")) { lista_.insertAdjacentHTML("beforeend", filaCombo("", "", "")); claves(); }
+          var q = e.target.closest(".cot-combo-quitar");
+          if (q) { q.parentNode.remove(); if (!lista_.children.length) lista_.insertAdjacentHTML("beforeend", filaCombo("", "", "")); claves(); actualizar(); }
+        });
+        claves();
       }
       sel.addEventListener("change", armarTalles);
       $(".cot-quitar", fila).addEventListener("click", function () {
@@ -656,7 +694,11 @@
         var p = buscar($(".cot-modelo", fila).value);
         var talles = $$("input[data-talle]", fila).map(function (i) {
           return { talle: i.getAttribute("data-talle"), cant: Math.max(0, parseInt(i.value, 10) || 0) };
-        }).filter(function (t) { return t.cant > 0; });
+        }).filter(function (t) { return t.cant > 0; }).reduce(function (acc, t) {
+          var ya = acc.filter(function (x) { return x.talle === t.talle; })[0];
+          if (ya) ya.cant += t.cant; else acc.push(t);
+          return acc;
+        }, []);
         var sub = talles.reduce(function (a, t) { return a + t.cant; }, 0);
         $(".cot-subtotal", fila).textContent = p ? (sub ? "Subtotal: " + sub + unidad(p, sub) : "Cargá al menos una cantidad") : "";
         return { p: p, talles: talles, sub: sub };
