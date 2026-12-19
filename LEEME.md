@@ -30,7 +30,7 @@ La ficha de cada producto queda en `producto.html?m=EL-SLUG`. Ejemplo: `producto
 
 ### Datos de contacto, WhatsApp, pagos y envíos → `js/config.js`
 - **WhatsApp**: a ese número llegan los pedidos del carrito y las consultas (código de país + área + número, sin signos ni espacios).
-- Teléfono, email, dirección (también arma el mapa de Contacto), horario y redes sociales.
+- Teléfono, email, dirección (también arma el mapa de Contacto) y horario.
 - Texto de la barra de arriba, aviso amarillo opcional, medios de pago, aclaración de envíos y el mensaje de "Consulta mayorista".
 
 Lo que quede en `null` o vacío no se muestra (en Contacto se ve "[A completar]").

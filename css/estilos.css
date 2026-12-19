@@ -401,7 +401,8 @@ textarea.input { resize: vertical; }
 .footer-franjas span { position: absolute; bottom: 0; width: 28px; height: 256px; background: var(--primary); transform-origin: bottom; transform: rotate(40deg); }
 .footer-franjas span:nth-child(1) { right: 112px; } .footer-franjas span:nth-child(2) { right: 40px; }
 @media (min-width: 768px) {
-  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1.3fr 1fr; }
+  .footer-grid > nav { padding-right: 160px; }
   .footer-grid > div + div, .footer-grid > nav { padding-left: 40px; border-left: 1px solid var(--border); }
   .footer-grid > div:last-child { padding-right: 128px; }
   .footer-franjas { display: block; }

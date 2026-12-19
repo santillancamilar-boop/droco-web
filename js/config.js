@@ -42,11 +42,5 @@ var EMPRESA = {
   ],
 
   // Mensaje que se envía con el botón "Consulta mayorista"
-  mensajeMayorista: "Hola Droco, quisiera consultar el precio por mayor. Modelos, talles y cantidades: ",
-
-  redes: {
-    instagram: null, // ej: "https://instagram.com/droco"
-    facebook: null,
-    youtube: null
-  }
+  mensajeMayorista: "Hola Droco, quisiera consultar el precio por mayor. Modelos, talles y cantidades: "
 };
