@@ -31,8 +31,9 @@
   function lista(v) { return Array.isArray(v) ? v.filter(function (x) { return String(x).trim() !== ""; }) : []; }
   function unicos(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }); }
 
+  function esCalzado(p) { return !p || (p.tipo !== "Cinto" && lista(p.talles).length > 0); }
   function unidad(p, n) {
-    var calzado = !p || lista(p.talles).length > 0;
+    var calzado = esCalzado(p);
     return calzado ? (n === 1 ? " par" : " pares") : (n === 1 ? " unidad" : " unidades");
   }
   function precioTexto(p) {
@@ -297,7 +298,7 @@
     var datos = "";
     if (lista(p.colores).length) datos += bloque("Colores", '<ul class="chips">' + lista(p.colores).map(function (c) {
       return '<li class="chip-color"><i style="background:' + colorMuestra(c) + '"></i>' + esc(c) + "</li>"; }).join("") + "</ul>");
-    if (lista(p.talles).length) datos += bloque("Talles", '<ul class="chips">' + ordenarTalles(lista(p.talles)).map(function (t) {
+    if (lista(p.talles).length) datos += bloque(esCalzado(p) ? "Talles" : "Medidas", '<ul class="chips">' + ordenarTalles(lista(p.talles)).map(function (t) {
       return '<li class="chip-talle">' + esc(t) + "</li>"; }).join("") + "</ul>");
     if (lista(p.materiales).length) datos += bloque("Materiales", '<ul class="lista-tecnica">' + lista(p.materiales).map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>");
     if (p.suela) datos += bloque("Suela", "<p>" + esc(p.suela) + "</p>");
@@ -318,7 +319,7 @@
     var mayor =
       '<div class="caja-mayor">' +
         '<p class="caja-mayor-titulo display">¿Necesitás cantidad?</p>' +
-        '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando ' + (lista(p.talles).length ? "talles" : "colores") + ' y cantidades.</p>' +
+        '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando ' + (esCalzado(p) ? "talles" : (lista(p.colores).length > 1 ? "colores, medidas" : "medidas")) + ' y cantidades.</p>' +
         '<a class="btn btn-mayor" href="' + linkMayor(p) + '">' + ICONO_WA + " Consultar precio por mayor</a>" +
       "</div>";
 
@@ -626,12 +627,16 @@
         foto.src = p && lista(p.fotos)[0] ? lista(p.fotos)[0] : "img/silueta-borcego.svg";
         foto.classList.toggle("silueta", !p);
         if (!p) { caja.innerHTML = '<p class="cot-vacio">Elegí un modelo para cargar los talles.</p>'; actualizar(); return; }
-        var talles = ordenarTalles(lista(p.talles)), porColor = false;
-        if (!talles.length && lista(p.colores).length) { talles = lista(p.colores); porColor = true; }
+        var talles = ordenarTalles(lista(p.talles)), porColor = false, cols = lista(p.colores);
+        var nombreT = esCalzado(p) ? "talle" : "medida";
+        if (!esCalzado(p) && cols.length > 1 && talles.length) {
+          talles = [].concat.apply([], cols.map(function (c) { return talles.map(function (t) { return c + " · " + t; }); }));
+          nombreT = "color y medida";
+        } else if (!talles.length && cols.length) { talles = cols; porColor = true; nombreT = "color"; }
         if (!talles.length) talles = ["Único"];
-        caja.innerHTML = '<span class="label">Cantidad por ' + (porColor ? "color" : "talle") + '</span><div class="cot-talles-grilla">' + talles.map(function (t) {
+        caja.innerHTML = '<span class="label">Cantidad por ' + nombreT + '</span><div class="cot-talles-grilla' + (esCalzado(p) ? "" : " ancha") + '">' + talles.map(function (t) {
           var v = cantidades && cantidades[t] ? cantidades[t] : "";
-          return '<label class="cot-talle"><span>' + esc(t) + '</span><input type="number" min="0" inputmode="numeric" data-talle="' + esc(t) + '" value="' + esc(v) + '" placeholder="0" aria-label="Cantidad ' + (porColor ? "color " : "talle ") + esc(t) + '"></label>';
+          return '<label class="cot-talle"><span>' + esc(t) + '</span><input type="number" min="0" inputmode="numeric" data-talle="' + esc(t) + '" value="' + esc(v) + '" placeholder="0" aria-label="Cantidad ' + nombreT + " " + esc(t) + '"></label>';
         }).join("") + "</div>";
         cantidades = null;
         actualizar();
@@ -660,7 +665,7 @@
 
     function totalTexto(validos, total) {
       var pares = 0, unidades = 0;
-      validos.forEach(function (it) { if (lista(it.p.talles).length) pares += it.sub; else unidades += it.sub; });
+      validos.forEach(function (it) { if (esCalzado(it.p)) pares += it.sub; else unidades += it.sub; });
       if (pares && unidades) return pares + unidad(null, pares) + " + " + unidades + unidad({}, unidades);
       if (unidades) return unidades + unidad({}, unidades);
       return total + unidad(null, total);
@@ -684,7 +689,7 @@
         "*DETALLE*\n" +
         (validos.length ? validos.map(function (it, i) {
           return (i + 1) + ". " + it.p.nombre + " (" + it.p.codigo + ")\n" +
-            "   " + it.talles.map(function (t) { return (lista(it.p.talles).length ? "Talle " : "Color ") + t.talle + " x " + t.cant; }).join(" · ") + "\n" +
+            "   " + it.talles.map(function (t) { return (esCalzado(it.p) ? "Talle " : (lista(it.p.talles).length ? "" : "Color ")) + t.talle + " x " + t.cant; }).join(" · ") + "\n" +
             "   Subtotal: " + it.sub + unidad(it.p, it.sub);
         }).join("\n") : "(todavía sin modelos)") + "\n\n" +
         "*TOTAL: " + totalTexto(validos, total) + "*\n" +

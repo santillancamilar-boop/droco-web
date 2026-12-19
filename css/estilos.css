@@ -762,3 +762,4 @@ textarea.input { resize: vertical; }
 .ficha-detalles { margin: 8px 0 22px; }
 .ficha-detalles:empty { display: none; }
 .ficha-detalles .dato:first-child { margin-top: 0; }
+.cot-talles-grilla.ancha { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
