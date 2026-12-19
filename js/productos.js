@@ -197,5 +197,41 @@ var PRODUCTOS = [
     version: { slug: "borcego-apolo", texto: "Ver versión estándar" },
     destacado: false,
     activo: true
+  },
+{
+    nombre: "Cinto externo americano",
+    slug: "cinto-externo-americano",
+    codigo: "ART-CIN-EXT",
+    categoria: "policial",
+    tipo: "Cinto",
+    descripcion: "Cinto táctico americano externo, regulable. Disponible en negro, verde y arena.",
+    fotos: ["img/productos/cinto-externo.webp"],
+    colores: ["Negro", "Verde", "Arena"],
+    talles: [],
+    materiales: [],
+    suela: "",
+    caracteristicas: [],
+    precio: 10900,
+    stock: "Stock a confirmar según color y cantidad.",
+    destacado: false,
+    activo: true
+  },
+  {
+    nombre: "Cinto interno americano",
+    slug: "cinto-interno-americano",
+    codigo: "ART-CIN-INT",
+    categoria: "policial",
+    tipo: "Cinto",
+    descripcion: "Cinto táctico americano interno, regulable. Solo en color negro.",
+    fotos: ["img/productos/cinto-interno.webp"],
+    colores: ["Negro"],
+    talles: [],
+    materiales: [],
+    suela: "",
+    caracteristicas: [],
+    precio: 6900,
+    stock: "Stock a confirmar según cantidad.",
+    destacado: false,
+    activo: true
   }
 ];

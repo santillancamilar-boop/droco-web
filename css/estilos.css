@@ -758,3 +758,7 @@ textarea.input { resize: vertical; }
 @media (max-width: 767px) { .hero-grid { padding-top: 28px; padding-bottom: 270px; } }
 .link-dato { color: var(--foreground); text-decoration: underline; text-decoration-color: rgba(245,196,0,.6); text-underline-offset: 3px; }
 .link-dato:hover { color: var(--primary); }
+/* detalles arriba de la caja de mayor */
+.ficha-detalles { margin: 8px 0 22px; }
+.ficha-detalles:empty { display: none; }
+.ficha-detalles .dato:first-child { margin-top: 0; }

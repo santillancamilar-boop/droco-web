@@ -31,6 +31,10 @@
   function lista(v) { return Array.isArray(v) ? v.filter(function (x) { return String(x).trim() !== ""; }) : []; }
   function unicos(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }); }
 
+  function unidad(p, n) {
+    var calzado = !p || lista(p.talles).length > 0;
+    return calzado ? (n === 1 ? " par" : " pares") : (n === 1 ? " unidad" : " unidades");
+  }
   function precioTexto(p) {
     var n = Number(p);
     return p != null && p !== "" && n > 0 ? "$" + n.toLocaleString("es-AR") : "Consultar";
@@ -314,7 +318,7 @@
     var mayor =
       '<div class="caja-mayor">' +
         '<p class="caja-mayor-titulo display">¿Necesitás cantidad?</p>' +
-        '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando talles y cantidades.</p>' +
+        '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando ' + (lista(p.talles).length ? "talles" : "colores") + ' y cantidades.</p>' +
         '<a class="btn btn-mayor" href="' + linkMayor(p) + '">' + ICONO_WA + " Consultar precio por mayor</a>" +
       "</div>";
 
@@ -331,13 +335,13 @@
             precio + version +
             (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "") +
             (p.stock ? '<p class="stock">' + esc(p.stock) + "</p>" : "") +
+            '<div class="ficha-detalles">' + datos + "</div>" +
             mayor +
             '<div class="ficha-condiciones">' +
               '<div data-pagos hidden><h2>Medios de pago</h2><ul></ul></div>' +
               '<div data-condiciones hidden><h2>Envíos y condiciones</h2><ul></ul></div>' +
             "</div>" +
             '<a class="btn-wa btn-wa-secundario" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar por WhatsApp</a>" +
-            "<div>" + datos + "</div>" +
           "</div>" +
         "</div>" +
         (activos.length > 1 ? '<nav class="anterior-siguiente" aria-label="Otros productos">' +
@@ -622,11 +626,12 @@
         foto.src = p && lista(p.fotos)[0] ? lista(p.fotos)[0] : "img/silueta-borcego.svg";
         foto.classList.toggle("silueta", !p);
         if (!p) { caja.innerHTML = '<p class="cot-vacio">Elegí un modelo para cargar los talles.</p>'; actualizar(); return; }
-        var talles = ordenarTalles(lista(p.talles));
+        var talles = ordenarTalles(lista(p.talles)), porColor = false;
+        if (!talles.length && lista(p.colores).length) { talles = lista(p.colores); porColor = true; }
         if (!talles.length) talles = ["Único"];
-        caja.innerHTML = '<span class="label">Cantidad por talle</span><div class="cot-talles-grilla">' + talles.map(function (t) {
+        caja.innerHTML = '<span class="label">Cantidad por ' + (porColor ? "color" : "talle") + '</span><div class="cot-talles-grilla">' + talles.map(function (t) {
           var v = cantidades && cantidades[t] ? cantidades[t] : "";
-          return '<label class="cot-talle"><span>' + esc(t) + '</span><input type="number" min="0" inputmode="numeric" data-talle="' + esc(t) + '" value="' + esc(v) + '" placeholder="0" aria-label="Cantidad talle ' + esc(t) + '"></label>';
+          return '<label class="cot-talle"><span>' + esc(t) + '</span><input type="number" min="0" inputmode="numeric" data-talle="' + esc(t) + '" value="' + esc(v) + '" placeholder="0" aria-label="Cantidad ' + (porColor ? "color " : "talle ") + esc(t) + '"></label>';
         }).join("") + "</div>";
         cantidades = null;
         actualizar();
@@ -648,9 +653,17 @@
           return { talle: i.getAttribute("data-talle"), cant: Math.max(0, parseInt(i.value, 10) || 0) };
         }).filter(function (t) { return t.cant > 0; });
         var sub = talles.reduce(function (a, t) { return a + t.cant; }, 0);
-        $(".cot-subtotal", fila).textContent = p ? (sub ? "Subtotal: " + sub + (sub === 1 ? " par" : " pares") : "Cargá al menos una cantidad") : "";
+        $(".cot-subtotal", fila).textContent = p ? (sub ? "Subtotal: " + sub + unidad(p, sub) : "Cargá al menos una cantidad") : "";
         return { p: p, talles: talles, sub: sub };
       });
+    }
+
+    function totalTexto(validos, total) {
+      var pares = 0, unidades = 0;
+      validos.forEach(function (it) { if (lista(it.p.talles).length) pares += it.sub; else unidades += it.sub; });
+      if (pares && unidades) return pares + unidad(null, pares) + " + " + unidades + unidad({}, unidades);
+      if (unidades) return unidades + unidad({}, unidades);
+      return total + unidad(null, total);
     }
 
     function numero() {
@@ -671,15 +684,15 @@
         "*DETALLE*\n" +
         (validos.length ? validos.map(function (it, i) {
           return (i + 1) + ". " + it.p.nombre + " (" + it.p.codigo + ")\n" +
-            "   " + it.talles.map(function (t) { return "Talle " + t.talle + " x " + t.cant; }).join(" · ") + "\n" +
-            "   Subtotal: " + it.sub + (it.sub === 1 ? " par" : " pares");
+            "   " + it.talles.map(function (t) { return (lista(it.p.talles).length ? "Talle " : "Color ") + t.talle + " x " + t.cant; }).join(" · ") + "\n" +
+            "   Subtotal: " + it.sub + unidad(it.p, it.sub);
         }).join("\n") : "(todavía sin modelos)") + "\n\n" +
-        "*TOTAL: " + total + (total === 1 ? " par" : " pares") + "*\n" +
+        "*TOTAL: " + totalTexto(validos, total) + "*\n" +
         "Entrega: " + f.entrega.value + "\n" +
         "Medio de pago: " + (f.pago.value || "A definir") + "\n" +
         "Observaciones: " + (f.observaciones.value.trim() || "—") + "\n\n" +
         "Quedo a la espera del precio por mayor y disponibilidad. ¡Gracias!";
-      return { texto: txt, total: total, validos: validos.length };
+      return { texto: txt, total: total, totalTxt: totalTexto(validos, total), validos: validos.length };
     }
 
     function aHtml(txt) {
@@ -702,7 +715,7 @@
     function actualizar() {
       var items = leerItems();
       var m = armarMensaje(items, nro);
-      totalEl.innerHTML = "Total: <strong>" + m.total + (m.total === 1 ? " par" : " pares") + "</strong> en " + m.validos + (m.validos === 1 ? " modelo" : " modelos");
+      totalEl.innerHTML = "Total: <strong>" + m.totalTxt + "</strong> en " + m.validos + (m.validos === 1 ? " modelo" : " modelos");
       guardar(items);
     }
 
