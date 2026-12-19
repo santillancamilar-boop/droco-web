@@ -733,3 +733,6 @@ textarea.input { resize: vertical; }
 /* mapa más chico */
 .seccion-mapa .mapa iframe { height: 280px; }
 @media (max-width: 639px) { .seccion-mapa .mapa iframe { height: 220px; } }
+/* mapa: tamaño intermedio */
+.seccion-mapa .mapa iframe { height: 350px; }
+@media (max-width: 639px) { .seccion-mapa .mapa iframe { height: 270px; } }
