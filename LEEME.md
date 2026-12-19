@@ -22,12 +22,18 @@ Cada producto es un bloque `{ ... }`. Para agregar uno, copiá un bloque entero,
 - `precio`: un número sin puntos (`85000`) o `null` para no mostrarlo.
 - `destacado: true`: el producto aparece en el carrusel del inicio.
 - `activo: false`: lo oculta sin borrarlo.
-- **Borrá los 6 productos de demostración** (los que tienen `demo: true`) cuando cargues los reales.
+- `tipo`: "Borcego", "Botín", "Zapato"… (es el filtro "Tipo" del catálogo).
+- `stock`: el texto que se ve en la ficha (ej: "Stock a confirmar.").
+- `version`: botón para ir a otra versión del mismo modelo (como Apolo ↔ Apolo ecológico).
 
 La ficha de cada producto queda en `producto.html?m=EL-SLUG`. Ejemplo: `producto.html?m=borcego-apolo`.
 
-### Datos de contacto y WhatsApp → `js/config.js`
-Número de WhatsApp (código de país + área + número, sin signos ni espacios), teléfono, email, dirección, horario y redes sociales. Lo que quede en `null` se ve como "[A completar]".
+### Datos de contacto, WhatsApp, pagos y envíos → `js/config.js`
+- **WhatsApp**: a ese número llegan los pedidos del carrito y las consultas (código de país + área + número, sin signos ni espacios).
+- Teléfono, email, dirección (también arma el mapa de Contacto), horario y redes sociales.
+- Texto de la barra de arriba, aviso amarillo opcional, medios de pago, aclaración de envíos y el mensaje de "Consulta mayorista".
+
+Lo que quede en `null` o vacío no se muestra (en Contacto se ve "[A completar]").
 
 ### Otros textos
 | Qué | Dónde |
@@ -41,6 +47,10 @@ Número de WhatsApp (código de país + área + número, sin signos ni espacios)
 Las fotos actuales son recortes de la maqueta, solo para la demostración.
 
 ## Qué hace el sitio
+- **Pedido (carrito)**: en cada producto se elige talle y cantidad y se agrega al pedido. El pedido queda guardado en el navegador, se pueden sumar, restar o quitar productos, muestra el total estimado y se envía completo por WhatsApp con nombre y teléfono.
+- Botón "Consulta mayorista", sección "Cómo hacer tu pedido" y medios de pago en el inicio.
+- Filtros por tipo y precio, y orden por precio.
+- Flechas de producto anterior y siguiente en la ficha.
 - Inicio con portada, líneas Policial / Laboral, carrusel de destacados y beneficios.
 - Catálogo con búsqueda por nombre o código, filtros combinables (categoría + talle + color), orden A→Z / Z→A, contador de resultados y botón para limpiar. Todo sin recargar la página.
 - Páginas propias para cada línea (`policial.html`, `laboral.html`).
