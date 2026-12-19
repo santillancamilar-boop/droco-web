@@ -31,14 +31,15 @@ var EMPRESA = {
   ],
 
   // Aclaración sobre envíos que se muestra en el carrito (null = no se muestra)
-  envios: "Envíos al interior del país: se realizan únicamente por Vía Cargo y son a cargo del comprador. Sólo envíos a compras MAYORISTAS. El costo de envío se abona al retirar la mercadería.",
+  envios: "Envíos por moto en CABA y Gran Buenos Aires (costo según la zona, a coordinar) y al interior del país por Vía Cargo, a cargo del comprador. Sólo envíos a compras MAYORISTAS.",
 
   // Condiciones de venta y envío (se muestran en el inicio y en cada modelo)
   condiciones: [
     "Catálogo orientativo: los precios pueden variar según talle, modelo y cantidad. Consultá para presupuesto final.",
-    "Envíos al interior del país: se realizan únicamente por Vía Cargo y son a cargo del comprador.",
+    "Envíos por moto en CABA y Gran Buenos Aires: costo según la zona, a coordinar.",
+    "Envíos al interior del país: se realizan por Vía Cargo y son a cargo del comprador.",
     "Sólo envíos a compras MAYORISTAS.",
-    "El costo de envío se abona al retirar la mercadería."
+    "El costo del envío por Vía Cargo se abona al retirar la mercadería."
   ],
 
   // Mensaje que se envía con el botón "Consulta mayorista"
