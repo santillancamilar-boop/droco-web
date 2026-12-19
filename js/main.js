@@ -46,6 +46,9 @@
     var message = "Hola, quisiera consultar por el modelo " + productName + " (" + productCode + ").";
     return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
   }
+  function linkMayor(p) {
+    return linkWhatsApp("Hola Droco, quisiera consultar el precio por mayor del modelo " + p.nombre + " (" + p.codigo + "). Talles y cantidades: ");
+  }
   function linkWhatsApp(mensaje) {
     return "https://wa.me/" + ((window.EMPRESA && EMPRESA.whatsapp) || "") + "?text=" + encodeURIComponent(mensaje);
   }
@@ -62,11 +65,11 @@
         (p.demo ? '<span class="badge-demo">Demo</span>' : "") +
       "</div>" +
       '<div class="info">' +
-        '<p class="cat">' + esc(p.tipo ? p.tipo + " · " + CATEGORIAS[p.categoria].replace("Línea ", "") : CATEGORIAS[p.categoria]) + "</p>" +
+        '<p class="cat">' + esc(p.tipo || "Calzado") + "</p>" +
         "<h3>" + esc(p.nombre) + "</h3>" +
         '<p class="codigo">Cód. ' + esc(p.codigo) + "</p>" +
         (colores ? '<ul class="colores" aria-label="Colores disponibles">' + colores + "</ul>" : "") +
-        '<p class="precio-card">' + precioTexto(p.precio) + "</p>" +
+        '<p class="precio-card">' + precioTexto(p.precio) + '</p><p class="mayor-card">Por mayor: consultar</p>' +
         '<span class="ver"><span>Ver producto</span><span>' + ICONO_FLECHA + "</span></span>" +
       "</div></a>";
   }
@@ -306,34 +309,31 @@
     var anterior = activos[(idx - 1 + activos.length) % activos.length], siguiente = activos[(idx + 1) % activos.length];
     var version = p.version && activos.filter(function (x) { return x.slug === p.version.slug; })[0]
       ? '<a class="btn-borde version" href="producto.html?m=' + encodeURIComponent(p.version.slug) + '">' + esc(p.version.texto) + "</a>" : "";
-    var talles = ordenarTalles(lista(p.talles)), colores = lista(p.colores);
-    var compra =
-      '<form class="compra" id="form-compra" novalidate>' +
-        (talles.length ? '<div><label class="label" for="compra-talle">Talle</label><select id="compra-talle" class="input" required><option value="">Elegí tu talle</option>' +
-          talles.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("") + "</select></div>" : "") +
-        (colores.length > 1 ? '<div><label class="label" for="compra-color">Color</label><select id="compra-color" class="input" required><option value="">Elegí el color</option>' +
-          colores.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("") + "</select></div>" : "") +
-        '<div><span class="label" id="lbl-cant">Cantidad</span><div class="cantidad" role="group" aria-labelledby="lbl-cant">' +
-          '<button type="button" data-paso="-1" aria-label="Restar uno">−</button><input id="compra-cantidad" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad"><button type="button" data-paso="1" aria-label="Sumar uno">+</button></div></div>' +
-        '<p class="error" id="compra-error" hidden></p>' +
-        '<button type="submit" class="btn btn-agregar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg> Agregar al pedido</button>' +
-        '<p class="ok-compra" id="compra-ok" role="status" hidden></p>' +
-      "</form>";
+    var mayor =
+      '<div class="caja-mayor">' +
+        '<p class="caja-mayor-titulo display">¿Comprás por mayor?</p>' +
+        '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando talles y cantidades.</p>' +
+        '<a class="btn btn-mayor" href="' + linkMayor(p) + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar precio por mayor</a>" +
+      "</div>";
 
     raiz.innerHTML =
       '<div class="container">' +
         '<div class="ficha">' +
           '<div><nav class="migas" aria-label="Ruta"><a href="index.html">Inicio</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
-          '<a href="' + paginaLinea + '">' + CATEGORIAS[p.categoria] + "</a>" + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
+          '<a href="catalogo.html">Catálogo</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
           "<span>" + esc(p.nombre) + "</span></nav>" + galeria + "</div>" +
           "<div>" +
-            '<div class="ficha-cat"><a href="' + paginaLinea + '">' + CATEGORIAS[p.categoria] + "</a>" + (p.demo ? '<span class="badge-demo">Demo</span>' : "") + "</div>" +
+            '<div class="ficha-cat"><a href="catalogo.html">' + esc(p.tipo || "Calzado") + "</a></div>" +
             '<h1 class="display">' + esc(p.nombre) + "</h1>" +
             '<p class="codigo">Código: <span>' + esc(p.codigo) + "</span></p>" +
             precio + version +
             (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "") +
             (p.stock ? '<p class="stock">' + esc(p.stock) + "</p>" : "") +
-            compra +
+            mayor +
+            '<div class="ficha-condiciones">' +
+              '<div data-pagos hidden><h2>Medios de pago</h2><ul></ul></div>' +
+              '<div data-condiciones hidden><h2>Envíos y condiciones</h2><ul></ul></div>' +
+            "</div>" +
             '<a class="btn-wa btn-wa-secundario" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar por WhatsApp</a>" +
             "<div>" + datos + "</div>" +
           "</div>" +
@@ -342,44 +342,18 @@
           '<a href="producto.html?m=' + encodeURIComponent(anterior.slug) + '"><small>← Anterior</small>' + esc(anterior.nombre) + "</a>" +
           '<a href="producto.html?m=' + encodeURIComponent(siguiente.slug) + '" class="sig"><small>Siguiente →</small>' + esc(siguiente.nombre) + "</a></nav>" : "") +
       "</div>" +
-      '<div class="wa-fijo"><a class="btn-fijo-pedido" href="#form-compra">Agregar al pedido</a><a class="btn-wa" href="' + wa + '" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">' + ICONO_WA + "</a></div>";
+      '<div class="wa-fijo"><a class="btn-fijo-pedido" href="' + linkMayor(p) + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + ' Consultar precio por mayor</a></div>';
+
+    completarExtras();
 
     // Relacionados
-    var otros = productosActivos().filter(function (x) { return x.categoria === p.categoria && x.slug !== p.slug; }).slice(0, 4);
+    var otros = productosActivos().filter(function (x) { return x.tipo === p.tipo && x.slug !== p.slug; }).slice(0, 4);
     var rel = $("#relacionados");
     if (rel && otros.length) {
       rel.hidden = false;
       $(".grilla", rel).innerHTML = otros.map(tarjeta).join("");
       revelar(rel);
     }
-
-    // Agregar al pedido
-    var fc = $("#form-compra"), cant = $("#compra-cantidad");
-    $$(".cantidad button", fc).forEach(function (b) {
-      b.addEventListener("click", function () { cant.value = Math.max(1, (parseInt(cant.value, 10) || 1) + Number(b.getAttribute("data-paso"))); });
-    });
-    fc.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var selT = $("#compra-talle"), selC = $("#compra-color"), err = $("#compra-error");
-      var msg = "";
-      if (selT && !selT.value) msg = "Elegí un talle.";
-      else if (selC && !selC.value) msg = "Elegí un color.";
-      if (selT) selT.setAttribute("aria-invalid", selT.value ? "false" : "true");
-      if (selC) selC.setAttribute("aria-invalid", selC.value ? "false" : "true");
-      err.textContent = msg; err.hidden = !msg;
-      if (msg) { (selT && !selT.value ? selT : selC).focus(); return; }
-      var n = Math.max(1, parseInt(cant.value, 10) || 1);
-      agregarAlCarrito({
-        slug: p.slug, nombre: p.nombre, codigo: p.codigo, foto: fotos[0] || "",
-        talle: selT ? selT.value : "", color: selC ? selC.value : (colores[0] || ""),
-        cantidad: n, precio: tienePrecio(p) ? Number(p.precio) : null
-      });
-      var ok = $("#compra-ok");
-      ok.innerHTML = "✓ Agregaste " + n + (n === 1 ? " par" : " pares") + ' al pedido. <button type="button" class="link-ver-pedido">Ver pedido</button>';
-      ok.hidden = false;
-      $(".link-ver-pedido", ok).addEventListener("click", function () { if (window.DROCO_abrirCarrito) window.DROCO_abrirCarrito(); });
-      cant.value = 1;
-    });
 
     // Galería + imagen ampliada
     if (!fotos.length) return;
@@ -582,13 +556,22 @@
       document.body.classList.toggle("sin-barra", !partes.length);
     }
     var aviso = $(".aviso");
-    if (aviso) { aviso.hidden = !E.aviso; if (E.aviso) aviso.textContent = E.aviso; }
+    if (aviso) {
+      aviso.hidden = !E.aviso;
+      if (E.aviso) aviso.innerHTML = '<a href="' + linkWhatsApp(E.mensajeMayorista || "Hola Droco, quisiera consultar el precio por mayor.") + '" target="_blank" rel="noopener noreferrer">' + esc(E.aviso) + " →</a>";
+    }
     var pagos = lista(E.mediosDePago);
     $$("[data-pagos]").forEach(function (box) {
       box.hidden = !pagos.length;
       var ul = $("ul", box); if (ul) ul.innerHTML = pagos.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("");
     });
     $$("[data-envios]").forEach(function (el) { el.hidden = !E.envios; el.querySelector("p").textContent = E.envios || ""; });
+    var conds = lista(E.condiciones);
+    $$("[data-condiciones]").forEach(function (box) {
+      box.hidden = !conds.length;
+      var ul = $("ul", box); if (ul) ul.innerHTML = conds.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
+    });
+    $$("[data-envios-texto]").forEach(function (el) { el.textContent = E.envios || ""; el.hidden = !E.envios; });
     $$("[data-mayorista]").forEach(function (a) { a.href = linkWhatsApp(E.mensajeMayorista || "Hola, quisiera consultar por compras mayoristas."); });
     var mapa = $("#mapa");
     if (mapa) {
@@ -603,7 +586,6 @@
     iniciarNavegacion();
     completarDatosEmpresa();
     completarExtras();
-    iniciarCarrito();
     iniciarCarrusel();
     iniciarCatalogo();
     iniciarFicha();

@@ -31,7 +31,7 @@ var PRODUCTOS = [
     caracteristicas: [],
     precio: 49500,
     stock: "Stock a confirmar según talle y cantidad.",
-    destacado: false,
+    destacado: true,
     activo: true
   },
   {
@@ -140,7 +140,7 @@ var PRODUCTOS = [
     caracteristicas: [],
     precio: 43500,
     stock: "Stock a confirmar según talle y cantidad.",
-    destacado: false,
+    destacado: true,
     activo: true
   },
   {

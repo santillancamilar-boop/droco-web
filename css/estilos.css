@@ -570,3 +570,49 @@ textarea.input { resize: vertical; }
     linear-gradient(180deg, #2e2e30 0%, #18181a 100%); }
 .miniaturas img { filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)) brightness(1.08); }
 .carrito-item img { padding: 4px; }
+
+/* ---------- Precio por mayor ---------- */
+.aviso a { display: block; color: #111; }
+.aviso a:hover { text-decoration: underline; }
+.seccion-mayor { position: relative; overflow: hidden; background: var(--primary); color: #111; }
+.seccion-mayor::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, rgba(0,0,0,.06) 0 22px, transparent 22px 44px); }
+.seccion-mayor-grid { position: relative; display: grid; gap: 24px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+@media (min-width: 900px) { .seccion-mayor-grid { grid-template-columns: 1fr auto; gap: 48px; } }
+.seccion-mayor-pre { font-size: 1.1rem; letter-spacing: .08em; }
+.seccion-mayor h2 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); margin-top: 4px; }
+.seccion-mayor h2 span { display: block; color: #111; -webkit-text-stroke: 0; opacity: .75; }
+.seccion-mayor-texto { margin-top: 14px; max-width: 46rem; font-size: 1.1rem; line-height: 1.6; }
+.seccion-mayor-envios { margin-top: 10px; max-width: 46rem; font-size: .9rem; opacity: .8; }
+.seccion-mayor-envios[hidden] { display: none; }
+.btn-mayor { background: #111; color: #fff; gap: 10px; }
+.btn-mayor:hover { background: #000; }
+.btn-mayor svg { width: 22px; height: 22px; color: var(--whatsapp); }
+.btn-mayor-grande { min-height: 64px; padding: 14px 40px; font-size: 1.35rem; white-space: nowrap; }
+@media (max-width: 899px) { .btn-mayor-grande { white-space: normal; text-align: center; } }
+
+.mayor-card { font-size: .78rem; font-weight: 600; color: var(--primary); letter-spacing: .02em; }
+.caja-mayor { margin-top: 24px; padding: 22px; border-radius: 6px; background: rgba(245,196,0,.08); border: 2px solid var(--primary); }
+.caja-mayor-titulo { font-size: 1.9rem; color: var(--primary); }
+.caja-mayor p:not(.caja-mayor-titulo) { margin-top: 6px; color: rgba(255,255,255,.9); }
+.caja-mayor .btn-mayor { margin-top: 16px; width: 100%; clip-path: none; border-radius: 2px; background: var(--primary); color: #111; font-size: 1.2rem; }
+.caja-mayor .btn-mayor svg { color: #111; }
+.caja-mayor .btn-mayor:hover { background: #ffd726; }
+.nota-mayor { margin: -4px 0 20px; padding: 14px 18px; border-left: 4px solid var(--primary); background: rgba(245,196,0,.08); border-radius: 2px; }
+.nota-mayor a { color: var(--primary); text-decoration: underline; font-weight: 600; }
+.wa-fijo .btn-fijo-pedido { gap: 8px; }
+.wa-fijo .btn-fijo-pedido svg { width: 20px; height: 20px; }
+
+/* ---------- Medios de pago, envíos y condiciones ---------- */
+.pagos-envios { display: grid; gap: 16px; margin-top: 16px; }
+@media (min-width: 768px) { .pagos-envios { grid-template-columns: 1fr 1.4fr; } }
+.info-bloque { padding: 22px 24px; }
+.info-bloque[hidden], .ficha-condiciones [hidden] { display: none; }
+.info-bloque h3 { font-size: 1.7rem; color: var(--primary); }
+.info-bloque ul, .ficha-condiciones ul { margin-top: 10px; display: grid; gap: 8px; }
+.info-bloque li, .ficha-condiciones li { display: flex; gap: 10px; color: rgba(255,255,255,.88); }
+.info-bloque li::before, .ficha-condiciones li::before { content: ""; flex-shrink: 0; width: 10px; height: 5px; margin-top: 10px; background: var(--primary); }
+.ficha-condiciones { display: grid; gap: 16px; margin-top: 20px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 6px; background: var(--background-secondary); font-size: .92rem; }
+.ficha-condiciones h2 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+
+/* que las secciones a las que lleva un link no queden tapadas por el menú fijo */
+[id] { scroll-margin-top: calc(var(--header-h) + var(--barra-h) + 12px); }

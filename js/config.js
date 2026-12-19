@@ -19,21 +19,30 @@ var EMPRESA = {
 
   // Aviso amarillo debajo del menú (null = no se muestra)
   // ej: "Venta a fuerzas de seguridad con credencial."
-  aviso: null,
+  aviso: "Precio por mayor: consultalo por WhatsApp al 11 5982-8558",
 
   // Medios de pago (se muestran en el carrito y en el inicio). Vacío = no se muestran.
   // ej: ["Efectivo", "Transferencia bancaria", "Mercado Pago"]
   mediosDePago: [
     "Efectivo en el local",
-    "Transferencia bancaria",
-    "Tarjeta de crédito/débito y billeteras virtuales vía Mercado Pago"
+    "Tarjeta de crédito y débito",
+    "Mercado Pago (link de pago / QR)",
+    "Transferencia bancaria"
   ],
 
   // Aclaración sobre envíos que se muestra en el carrito (null = no se muestra)
   envios: "Envíos al interior del país: se realizan únicamente por Vía Cargo y son a cargo del comprador. Sólo envíos a compras MAYORISTAS. El costo de envío se abona al retirar la mercadería.",
 
+  // Condiciones de venta y envío (se muestran en el inicio y en cada modelo)
+  condiciones: [
+    "Catálogo orientativo: los precios pueden variar según talle, modelo y cantidad. Consultá para presupuesto final.",
+    "Envíos al interior del país: se realizan únicamente por Vía Cargo y son a cargo del comprador.",
+    "Sólo envíos a compras MAYORISTAS.",
+    "El costo de envío se abona al retirar la mercadería."
+  ],
+
   // Mensaje que se envía con el botón "Consulta mayorista"
-  mensajeMayorista: "Hola Droco, quisiera consultar por compras mayoristas.",
+  mensajeMayorista: "Hola Droco, quisiera consultar el precio por mayor. Modelos, talles y cantidades: ",
 
   redes: {
     instagram: null, // ej: "https://instagram.com/droco"

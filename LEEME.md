@@ -47,8 +47,9 @@ Lo que quede en `null` o vacío no se muestra (en Contacto se ve "[A completar]"
 Las fotos actuales son recortes de la maqueta, solo para la demostración.
 
 ## Qué hace el sitio
-- **Pedido (carrito)**: en cada producto se elige talle y cantidad y se agrega al pedido. El pedido queda guardado en el navegador, se pueden sumar, restar o quitar productos, muestra el total estimado y se envía completo por WhatsApp con nombre y teléfono.
-- Botón "Consulta mayorista", sección "Cómo hacer tu pedido" y medios de pago en el inicio.
+- **Precio por mayor**: sección destacada en el inicio, aviso arriba de todo y botón "Consultar precio por mayor" en cada modelo, que abre WhatsApp con el modelo ya escrito. No hay carrito.
+- Medios de pago, envíos y condiciones (en el inicio y en cada modelo), editables en `js/config.js` (`mediosDePago` y `condiciones`).
+- El carrusel "Nuestro catálogo" muestra los productos con `destacado: true`.
 - Filtros por tipo y precio, y orden por precio.
 - Flechas de producto anterior y siguiente en la ficha.
 - Inicio con portada, líneas Policial / Laboral, carrusel de destacados y beneficios.
