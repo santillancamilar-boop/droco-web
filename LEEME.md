@@ -47,7 +47,7 @@ Lo que quede en `null` o vacío no se muestra (en Contacto se ve "[A completar]"
 Las fotos actuales son recortes de la maqueta, solo para la demostración.
 
 ## Qué hace el sitio
-- **Precio por mayor**: sección destacada en el inicio, aviso arriba de todo y botón "Consultar precio por mayor" en cada modelo, que abre WhatsApp con el modelo ya escrito. No hay carrito.
+- **Cotización por mayor** (`cotizacion.html`): el cliente elige modelos, talles y cantidades, completa sus datos, ve cómo va a quedar el mensaje y toca "Confirmar y enviar por WhatsApp". Llega como *Solicitud de cotización* con número, fecha, detalle por talle y total de pares. Todos los botones de "precio por mayor" (fichas, inicio, aviso de arriba, menú, catálogo) llevan a esta página. No hay carrito.
 - Medios de pago, envíos y condiciones (en el inicio y en cada modelo), editables en `js/config.js` (`mediosDePago` y `condiciones`).
 - El carrusel "Nuestro catálogo" muestra los productos con `destacado: true`.
 - Filtros por tipo y precio, y orden por precio.

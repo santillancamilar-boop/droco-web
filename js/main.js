@@ -47,7 +47,7 @@
     return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
   }
   function linkMayor(p) {
-    return linkWhatsApp("Hola Droco, quisiera consultar el precio por mayor del modelo " + p.nombre + " (" + p.codigo + "). Talles y cantidades: ");
+    return "cotizacion.html?m=" + encodeURIComponent(p.slug);
   }
   function linkWhatsApp(mensaje) {
     return "https://wa.me/" + ((window.EMPRESA && EMPRESA.whatsapp) || "") + "?text=" + encodeURIComponent(mensaje);
@@ -313,7 +313,7 @@
       '<div class="caja-mayor">' +
         '<p class="caja-mayor-titulo display">¿Comprás por mayor?</p>' +
         '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando talles y cantidades.</p>' +
-        '<a class="btn btn-mayor" href="' + linkMayor(p) + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar precio por mayor</a>" +
+        '<a class="btn btn-mayor" href="' + linkMayor(p) + '">' + ICONO_WA + " Consultar precio por mayor</a>" +
       "</div>";
 
     raiz.innerHTML =
@@ -342,7 +342,7 @@
           '<a href="producto.html?m=' + encodeURIComponent(anterior.slug) + '"><small>← Anterior</small>' + esc(anterior.nombre) + "</a>" +
           '<a href="producto.html?m=' + encodeURIComponent(siguiente.slug) + '" class="sig"><small>Siguiente →</small>' + esc(siguiente.nombre) + "</a></nav>" : "") +
       "</div>" +
-      '<div class="wa-fijo"><a class="btn-fijo-pedido" href="' + linkMayor(p) + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + ' Consultar precio por mayor</a></div>';
+      '<div class="wa-fijo"><a class="btn-fijo-pedido" href="' + linkMayor(p) + '">' + ICONO_WA + ' Consultar precio por mayor</a></div>';
 
     completarExtras();
 
@@ -558,7 +558,7 @@
     var aviso = $(".aviso");
     if (aviso) {
       aviso.hidden = !E.aviso;
-      if (E.aviso) aviso.innerHTML = '<a href="' + linkWhatsApp(E.mensajeMayorista || "Hola Droco, quisiera consultar el precio por mayor.") + '" target="_blank" rel="noopener noreferrer">' + esc(E.aviso) + " →</a>";
+      if (E.aviso) aviso.innerHTML = '<a href="cotizacion.html">' + esc(E.aviso) + " →</a>";
     }
     var pagos = lista(E.mediosDePago);
     $$("[data-pagos]").forEach(function (box) {
@@ -572,7 +572,7 @@
       var ul = $("ul", box); if (ul) ul.innerHTML = conds.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
     });
     $$("[data-envios-texto]").forEach(function (el) { el.textContent = E.envios || ""; el.hidden = !E.envios; });
-    $$("[data-mayorista]").forEach(function (a) { a.href = linkWhatsApp(E.mensajeMayorista || "Hola, quisiera consultar por compras mayoristas."); });
+    $$("[data-mayorista]").forEach(function (a) { a.href = "cotizacion.html"; a.removeAttribute("target"); });
     var mapa = $("#mapa");
     if (mapa) {
       if (E.direccion) {
@@ -580,6 +580,180 @@
         $("iframe", mapa).src = "https://www.google.com/maps?q=" + encodeURIComponent(E.direccion) + "&output=embed";
       } else mapa.hidden = true;
     }
+  }
+
+  // ---------- Página de cotización por mayor ----------
+  function iniciarCotizacion() {
+    var form = $("#form-cotizacion");
+    if (!form) return;
+    var E = window.EMPRESA || {};
+    var productos = productosActivos();
+    var cont = $("#cot-items"), preview = $("#cot-preview"), totalEl = $("#cot-total");
+    var CLAVE = "droco-cotizacion";
+
+    lista(E.mediosDePago).forEach(function (m) { $("#cot-pago").insertAdjacentHTML("beforeend", '<option>' + esc(m) + "</option>"); });
+
+    function opcionesModelos(sel) {
+      return '<option value="">Elegí un modelo</option>' + productos.map(function (p) {
+        return '<option value="' + esc(p.slug) + '"' + (p.slug === sel ? " selected" : "") + ">" + esc(p.nombre) + " — " + esc(p.codigo) + "</option>";
+      }).join("");
+    }
+    function buscar(slug) { return productos.filter(function (p) { return p.slug === slug; })[0]; }
+
+    function agregarFila(slug, cantidades) {
+      var fila = document.createElement("div");
+      fila.className = "cot-item";
+      fila.innerHTML =
+        '<div class="cot-item-cabecera">' +
+          '<img class="cot-item-foto" alt="">' +
+          '<div class="cot-item-modelo"><label class="label">Modelo</label><select class="input cot-modelo" aria-label="Modelo">' + opcionesModelos(slug) + "</select></div>" +
+          '<button type="button" class="cot-quitar" aria-label="Quitar este modelo">✕</button>' +
+        "</div>" +
+        '<div class="cot-talles"></div>' +
+        '<p class="cot-subtotal"></p>';
+      cont.appendChild(fila);
+      var sel = $(".cot-modelo", fila);
+      function armarTalles() {
+        var p = buscar(sel.value), caja = $(".cot-talles", fila), foto = $(".cot-item-foto", fila);
+        foto.src = p && lista(p.fotos)[0] ? lista(p.fotos)[0] : ""; foto.hidden = !foto.src;
+        if (!p) { caja.innerHTML = '<p class="cot-vacio">Elegí un modelo para cargar los talles.</p>'; actualizar(); return; }
+        var talles = ordenarTalles(lista(p.talles));
+        if (!talles.length) talles = ["Único"];
+        caja.innerHTML = '<span class="label">Cantidad por talle</span><div class="cot-talles-grilla">' + talles.map(function (t) {
+          var v = cantidades && cantidades[t] ? cantidades[t] : "";
+          return '<label class="cot-talle"><span>' + esc(t) + '</span><input type="number" min="0" inputmode="numeric" data-talle="' + esc(t) + '" value="' + esc(v) + '" placeholder="0" aria-label="Cantidad talle ' + esc(t) + '"></label>';
+        }).join("") + "</div>";
+        cantidades = null;
+        actualizar();
+      }
+      sel.addEventListener("change", armarTalles);
+      $(".cot-quitar", fila).addEventListener("click", function () {
+        fila.remove();
+        if (!cont.children.length) agregarFila("");
+        actualizar();
+      });
+      fila.addEventListener("input", actualizar);
+      armarTalles();
+    }
+
+    function leerItems() {
+      return $$(".cot-item", cont).map(function (fila) {
+        var p = buscar($(".cot-modelo", fila).value);
+        var talles = $$("input[data-talle]", fila).map(function (i) {
+          return { talle: i.getAttribute("data-talle"), cant: Math.max(0, parseInt(i.value, 10) || 0) };
+        }).filter(function (t) { return t.cant > 0; });
+        var sub = talles.reduce(function (a, t) { return a + t.cant; }, 0);
+        $(".cot-subtotal", fila).textContent = p ? (sub ? "Subtotal: " + sub + (sub === 1 ? " par" : " pares") : "Cargá al menos una cantidad") : "";
+        return { p: p, talles: talles, sub: sub };
+      });
+    }
+
+    function numero() {
+      var d = new Date(), z = function (n) { return ("0" + n).slice(-2); };
+      return "DRC-" + z(d.getMonth() + 1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes());
+    }
+
+    function armarMensaje(items, nro) {
+      var f = form.elements, d = new Date();
+      var validos = items.filter(function (it) { return it.p && it.sub; });
+      var total = validos.reduce(function (a, it) { return a + it.sub; }, 0);
+      var txt = "*SOLICITUD DE COTIZACIÓN POR MAYOR*\n" +
+        "N° " + nro + " · " + d.toLocaleDateString("es-AR") + "\n\n" +
+        "Cliente: " + (f.nombre.value.trim() || "—") + "\n" +
+        (f.empresa.value.trim() ? "Empresa: " + f.empresa.value.trim() + "\n" : "") +
+        "Teléfono: " + (f.telefono.value.trim() || "—") + "\n" +
+        "Localidad: " + (f.localidad.value.trim() || "—") + "\n\n" +
+        "*DETALLE*\n" +
+        (validos.length ? validos.map(function (it, i) {
+          return (i + 1) + ". " + it.p.nombre + " (" + it.p.codigo + ")\n" +
+            "   " + it.talles.map(function (t) { return "Talle " + t.talle + " x " + t.cant; }).join(" · ") + "\n" +
+            "   Subtotal: " + it.sub + (it.sub === 1 ? " par" : " pares");
+        }).join("\n") : "(todavía sin modelos)") + "\n\n" +
+        "*TOTAL: " + total + (total === 1 ? " par" : " pares") + "*\n" +
+        "Entrega: " + f.entrega.value + "\n" +
+        "Medio de pago: " + (f.pago.value || "A definir") + "\n" +
+        "Observaciones: " + (f.observaciones.value.trim() || "—") + "\n\n" +
+        "Quedo a la espera del precio por mayor y disponibilidad. ¡Gracias!";
+      return { texto: txt, total: total, validos: validos.length };
+    }
+
+    function aHtml(txt) {
+      return esc(txt).replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+    }
+
+    function guardar(items) {
+      try {
+        var f = form.elements;
+        sessionStorage.setItem(CLAVE, JSON.stringify({
+          items: items.filter(function (it) { return it.p; }).map(function (it) {
+            var c = {}; it.talles.forEach(function (t) { c[t.talle] = t.cant; }); return { slug: it.p.slug, cant: c };
+          }),
+          datos: { nombre: f.nombre.value, empresa: f.empresa.value, telefono: f.telefono.value, localidad: f.localidad.value, entrega: f.entrega.value, pago: f.pago.value, observaciones: f.observaciones.value }
+        }));
+      } catch (e) {}
+    }
+
+    var nro = numero();
+    function actualizar() {
+      var items = leerItems();
+      var m = armarMensaje(items, nro);
+      preview.innerHTML = aHtml(m.texto);
+      totalEl.innerHTML = "Total: <strong>" + m.total + (m.total === 1 ? " par" : " pares") + "</strong> en " + m.validos + (m.validos === 1 ? " modelo" : " modelos");
+      guardar(items);
+    }
+
+    // Recuperar lo cargado (si volvió a la página) y sumar el modelo que viene en la dirección
+    var guardado = null;
+    try { guardado = JSON.parse(sessionStorage.getItem(CLAVE) || "null"); } catch (e) {}
+    var desde = new URLSearchParams(location.search).get("m");
+    if (guardado && guardado.datos) Object.keys(guardado.datos).forEach(function (k) { if (form.elements[k]) form.elements[k].value = guardado.datos[k] || form.elements[k].value; });
+    var iniciales = (guardado && guardado.items) || [];
+    if (desde && buscar(desde) && !iniciales.some(function (it) { return it.slug === desde; })) iniciales.push({ slug: desde, cant: null });
+    if (iniciales.length) iniciales.forEach(function (it) { agregarFila(it.slug, it.cant); });
+    else agregarFila("");
+
+    $("#cot-agregar").addEventListener("click", function () {
+      agregarFila("");
+      var ultimo = cont.lastElementChild; $(".cot-modelo", ultimo).focus();
+    });
+    function limpiarErrores() {
+      Object.keys(reglas).forEach(function (k) {
+        var el = form.elements[k];
+        if (el.getAttribute("aria-invalid") === "true" && !reglas[k](el.value)) {
+          el.setAttribute("aria-invalid", "false"); $("#err-cot-" + k).hidden = true;
+        }
+      });
+      var errItems = $("#cot-error-items");
+      if (!errItems.hidden && leerItems().some(function (it) { return it.p && it.sub; })) errItems.hidden = true;
+    }
+    form.addEventListener("input", function () { actualizar(); limpiarErrores(); });
+    form.addEventListener("change", function () { actualizar(); limpiarErrores(); });
+
+    var reglas = {
+      nombre: function (v) { return v.trim().length >= 2 ? "" : "Ingresá tu nombre."; },
+      telefono: function (v) { return /^[0-9+()\s-]{6,20}$/.test(v.trim()) ? "" : "Ingresá un teléfono válido."; },
+      localidad: function (v) { return v.trim().length >= 2 ? "" : "Indicá tu localidad y provincia."; }
+    };
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var items = leerItems();
+      var errItems = $("#cot-error-items");
+      var sinItems = !items.some(function (it) { return it.p && it.sub; });
+      errItems.textContent = sinItems ? "Elegí al menos un modelo y cargá la cantidad por talle." : "";
+      errItems.hidden = !sinItems;
+      var primero = sinItems ? $(".cot-modelo", cont) : null;
+      Object.keys(reglas).forEach(function (k) {
+        var el = form.elements[k], msg = reglas[k](el.value), caja = $("#err-cot-" + k);
+        el.setAttribute("aria-invalid", msg ? "true" : "false"); caja.textContent = msg; caja.hidden = !msg;
+        if (msg && !primero) primero = el;
+      });
+      if (primero) { primero.focus(); primero.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      nro = numero();
+      var m = armarMensaje(items, nro);
+      window.open(linkWhatsApp(m.texto), "_blank", "noopener");
+      $("#cot-ok").hidden = false;
+    });
+    actualizar();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -590,6 +764,7 @@
     iniciarCatalogo();
     iniciarFicha();
     iniciarContacto();
+    iniciarCotizacion();
     revelar();
   });
 })();

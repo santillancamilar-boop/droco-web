@@ -19,7 +19,7 @@ var EMPRESA = {
 
   // Aviso amarillo debajo del menú (null = no se muestra)
   // ej: "Venta a fuerzas de seguridad con credencial."
-  aviso: "Precio por mayor: consultalo por WhatsApp al 11 5982-8558",
+  aviso: "Precio por mayor: pedí tu cotización acá",
 
   // Medios de pago (se muestran en el carrito y en el inicio). Vacío = no se muestran.
   // ej: ["Efectivo", "Transferencia bancaria", "Mercado Pago"]

@@ -616,3 +616,48 @@ textarea.input { resize: vertical; }
 
 /* que las secciones a las que lleva un link no queden tapadas por el menú fijo */
 [id] { scroll-margin-top: calc(var(--header-h) + var(--barra-h) + 12px); }
+
+/* ---------- Página de cotización ---------- */
+.cotizacion { display: grid; gap: 24px; padding-top: 32px; padding-bottom: 56px; align-items: start; }
+@media (min-width: 1024px) { .cotizacion { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .cot-resumen { position: sticky; top: calc(var(--header-h) + var(--barra-h) + 16px); } }
+#form-cotizacion { display: grid; gap: 24px; }
+.cot-bloque, .cot-resumen-caja { padding: 24px; }
+.cot-titulo { display: flex; align-items: center; gap: 12px; font-size: 1.9rem; margin-bottom: 18px; }
+.cot-titulo span { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #111; font-size: 1.2rem; font-style: normal; }
+.cot-item { padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); }
+.cot-item-cabecera { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: end; }
+.cot-item-foto { width: 64px; height: 64px; object-fit: contain; border-radius: 4px; padding: 4px; background: linear-gradient(180deg, #2a2a2c, #18181a); }
+.cot-item-foto[hidden] { display: block; visibility: hidden; }
+.cot-quitar { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
+.cot-quitar:hover { color: #f87171; border-color: #f87171; }
+.cot-talles { margin-top: 14px; }
+.cot-talles-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.cot-talle { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--background-secondary); }
+.cot-talle span { font-weight: 600; font-size: .9rem; }
+.cot-talle input { width: 100%; height: 36px; text-align: center; background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: 3px; font: inherit; font-weight: 600; -moz-appearance: textfield; }
+.cot-talle input::-webkit-outer-spin-button, .cot-talle input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.cot-talle input:focus { outline: none; border-color: var(--primary); }
+.cot-talle:has(input:not(:placeholder-shown)) { border-color: var(--primary); background: rgba(245,196,0,.08); }
+.cot-subtotal { margin-top: 10px; font-size: .9rem; color: var(--primary); font-weight: 600; }
+.cot-vacio { color: var(--muted); font-size: .9rem; }
+.cot-agregar { width: 100%; justify-content: center; border-style: dashed; }
+.cot-campos { display: grid; gap: 16px; }
+@media (min-width: 640px) { .cot-campos { grid-template-columns: 1fr 1fr; } .cot-ancho { grid-column: 1 / -1; } }
+.cot-nota { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+.cot-nota[hidden] { display: none; }
+.cot-whatsapp { padding: 16px; border-radius: 6px; background: #0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff10'/%3E%3C/svg%3E"); max-height: 52vh; overflow-y: auto; }
+.cot-burbuja { position: relative; margin-left: auto; max-width: 95%; padding: 10px 12px; border-radius: 8px 0 8px 8px; background: #005c4b; color: #e9edef; font-size: .88rem; line-height: 1.45; word-wrap: break-word; }
+.cot-burbuja strong { color: #fff; }
+.cot-total { margin-top: 14px; font-size: 1.05rem; }
+.cot-total strong { color: var(--primary); font-size: 1.3rem; }
+.cot-enviar { width: 100%; margin-top: 14px; min-height: 58px; font-size: 1.1rem; }
+.cot-ayuda { margin-top: 10px; font-size: .85rem; color: var(--muted); text-align: center; }
+#cot-ok:not([hidden]) { display: block; margin-top: 10px; }
+@media (max-width: 639px) {
+  .cot-bloque, .cot-resumen-caja { padding: 18px; }
+  .cot-item-cabecera { grid-template-columns: 56px 1fr 44px; align-items: center; }
+  .cot-item-foto { width: 56px; height: 56px; }
+  .cot-item-modelo { grid-column: 1 / -1; grid-row: 2; }
+  .cot-quitar { grid-column: 3; grid-row: 1; }
+  .cot-titulo { font-size: 1.6rem; }
+}
