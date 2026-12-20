@@ -820,3 +820,4 @@ textarea.input { resize: vertical; }
   .ficha > div:last-child > .btn-wa-secundario { order: 1; align-self: stretch; justify-content: center; margin: 0 0 16px; }
   .ficha > div:last-child > .caja-mayor { order: 2; margin-top: 0; }
 }
+.cot-total-vacio { color: var(--muted); }

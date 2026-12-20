@@ -766,7 +766,8 @@
     function actualizar() {
       var items = leerItems();
       var m = armarMensaje(items, nro);
-      totalEl.innerHTML = "Total: <strong>" + m.totalTxt + "</strong> en " + m.validos + (m.validos === 1 ? " modelo" : " modelos");
+      totalEl.innerHTML = m.total ? "Total: <strong>" + m.totalTxt + "</strong> en " + m.validos + (m.validos === 1 ? " modelo" : " modelos")
+        : '<span class="cot-total-vacio">Todavía no cargaste ningún producto.</span>';
       guardar(items);
     }
 
