@@ -821,3 +821,4 @@ textarea.input { resize: vertical; }
   .ficha > div:last-child > .caja-mayor { order: 2; margin-top: 0; }
 }
 .cot-total-vacio { color: var(--muted); }
+.chip-color.con-foto { cursor: pointer; } .chip-color.con-foto:hover, .chip-color.activo { border-color: var(--primary); }

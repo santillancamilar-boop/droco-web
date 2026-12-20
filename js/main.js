@@ -378,6 +378,16 @@
       $$(".miniaturas button").forEach(function (b, k) { b.classList.toggle("activa", k === actual); });
     }
     $$(".miniaturas button").forEach(function (b) { b.addEventListener("click", function () { mostrar(+b.getAttribute("data-i")); }); });
+    // Tocar un color muestra la foto de ese color (si hay una con ese nombre)
+    $$(".chip-color").forEach(function (ch) {
+      var nombre = normalizar(ch.textContent);
+      var k = fotos.map(function (f) { return normalizar(f); }).findIndex(function (f) { return f.indexOf("-" + nombre + ".") >= 0; });
+      if (k < 0) return;
+      ch.classList.add("con-foto"); ch.setAttribute("role", "button"); ch.setAttribute("tabindex", "0");
+      function ir() { mostrar(k); $$(".chip-color").forEach(function (o) { o.classList.toggle("activo", o === ch); }); }
+      ch.addEventListener("click", ir);
+      ch.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ir(); } });
+    });
     function abrir() { lbImg.src = fotos[actual]; lbImg.alt = principal.alt; lb.classList.add("abierto"); document.body.style.overflow = "hidden"; $(".lb-cerrar").focus(); }
     function cerrar() { lb.classList.remove("abierto"); document.body.style.overflow = ""; }
     $(".galeria-principal").addEventListener("click", abrir);

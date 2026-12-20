@@ -233,5 +233,23 @@ var PRODUCTOS = [
     stock: "Stock a confirmar según medida y cantidad.",
     destacado: false,
     activo: true
+  },
+  {
+    nombre: "Cinto interno hebilla automática",
+    slug: "cinto-interno-hebilla-automatica",
+    codigo: "ART-CIN-HEB",
+    categoria: "policial",
+    tipo: "Cinto",
+    descripcion: "Cinturón de poliéster de excelente calidad, práctico y versátil. Cuenta con hebilla de acetal, liviana y durable. Excelente relación precio-calidad.\n\nColores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.",
+    fotos: ["img/productos/cinto-hebilla-cintos-todos.webp", "img/productos/cinto-hebilla-negro.webp", "img/productos/cinto-hebilla-arena.webp", "img/productos/cinto-hebilla-verde.webp", "img/productos/cinto-hebilla-gris.webp"],
+    colores: ["Negro", "Arena", "Verde", "Gris"],
+    talles: ["100 cm", "120 cm", "140 cm"],
+    materiales: [],
+    suela: "",
+    caracteristicas: [],
+    precio: 9900,
+    stock: "Stock a confirmar según color, medida y cantidad.",
+    destacado: false,
+    activo: true
   }
 ];
