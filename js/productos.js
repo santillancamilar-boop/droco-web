@@ -205,7 +205,7 @@ var PRODUCTOS = [
     categoria: "policial",
     tipo: "Cinto",
     descripcion: "Cinto táctico americano externo, regulable. Disponible en negro, verde y arena, en medidas de 100, 120 y 140 cm.",
-    fotos: ["img/productos/cinto-externo-todos.webp", "img/productos/cinto-externo-v2-negro.webp", "img/productos/cinto-externo-arena.webp", "img/productos/cinto-externo-verde.webp"],
+    fotos: ["img/productos/cinto-externo-v2-todos.webp", "img/productos/cinto-externo-v2-negro.webp", "img/productos/cinto-externo-v2-arena.webp", "img/productos/cinto-externo-v2-verde.webp"],
     colores: ["Negro", "Verde", "Arena"],
     talles: ["100 cm", "120 cm", "140 cm"],
     materiales: [],
