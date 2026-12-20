@@ -150,7 +150,7 @@ var PRODUCTOS = [
     categoria: "industrial",
     tipo: "Botín",
     descripcion: "Cuero descarne pegado. Punta acero.",
-    fotos: ["img/productos/botin-suela-pvc.webp"],
+    fotos: ["img/productos/botin-suela-pvc-2.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"],
     materiales: [],
