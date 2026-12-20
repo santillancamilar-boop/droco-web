@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Cambiar TU-DOMINIO.com por el dominio real
-Sitemap: https://www.TU-DOMINIO.com/sitemap.xml
+Sitemap: https://drocoborcegos.com/sitemap.xml
