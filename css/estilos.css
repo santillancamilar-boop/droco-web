@@ -798,3 +798,21 @@ textarea.input { resize: vertical; }
   .cot-combo:not(:has(.cot-combo-color)) .cot-combo-quitar { grid-row: 1 / 3; grid-column: 3; height: 100%; }
 }
 .hero-fondo img { object-position: 80% 60%; }
+/* portada más baja: ~75% de la pantalla, asoma la sección de abajo */
+@media (min-width: 768px) {
+  .hero { min-height: clamp(430px, calc(75vh - 150px), 600px); }
+  .hero-grid { padding-top: 48px; padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(2.8rem, 5.6vw, 4.6rem); }
+  .hero p { margin-top: 14px; }
+}
+@media (max-width: 767px) {
+  .hero h1 { font-size: 2.6rem; }
+  .hero p { margin-top: 12px; font-size: 1.1rem; }
+  .hero-grid { padding-top: 22px; padding-bottom: 225px; gap: 20px; }
+  .hero-fondo img { object-position: 50% 100%; }
+}
+/* precio por mayor centrado */
+.seccion-mayor-grid, .seccion-mayor-grid > div { text-align: center; justify-items: center; }
+@media (min-width: 900px) { .seccion-mayor-grid { grid-template-columns: 1fr; gap: 26px; padding-top: 52px; padding-bottom: 52px; } }
+.seccion-mayor-texto, .seccion-mayor-envios { margin-left: auto; margin-right: auto; }
+.seccion-mayor .btn-mayor-grande { justify-self: center; }
