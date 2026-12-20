@@ -822,3 +822,6 @@ textarea.input { resize: vertical; }
 }
 .cot-total-vacio { color: var(--muted); }
 .chip-color.con-foto { cursor: pointer; } .chip-color.con-foto:hover, .chip-color.activo { border-color: var(--primary); }
+/* "Consultar por WhatsApp" arriba de "¿Necesitás cantidad?" (compu y celu) */
+.ficha .btn-wa-secundario { display: flex; justify-content: center; width: 100%; margin: 0 0 16px; }
+.ficha .caja-mayor { margin-top: 0; }

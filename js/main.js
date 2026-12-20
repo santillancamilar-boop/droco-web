@@ -338,8 +338,8 @@
             (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "") +
             (p.stock ? '<p class="stock">' + esc(p.stock) + "</p>" : "") +
             '<div class="ficha-detalles">' + datos + "</div>" +
-            mayor +
             '<a class="btn-wa btn-wa-secundario" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar por WhatsApp</a>" +
+            mayor +
           "</div>" +
         "</div>" +
         '<div class="ficha-condiciones">' +
