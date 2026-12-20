@@ -27,10 +27,8 @@ var EMPRESA = {
   // Medios de pago (se muestran en el carrito y en el inicio). Vacío = no se muestran.
   // ej: ["Efectivo", "Transferencia bancaria", "Mercado Pago"]
   mediosDePago: [
-    "Efectivo en la fábrica",
-    "Tarjeta de crédito y débito",
-    "Mercado Pago (link de pago / QR)",
-    "Transferencia bancaria"
+    "Transferencia bancaria",
+    "Mercado Pago"
   ],
 
   // Aclaración sobre envíos que se muestra en el carrito (null = no se muestra)
