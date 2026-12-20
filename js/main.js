@@ -115,6 +115,7 @@
       var v = E[el.getAttribute("data-empresa")];
       var k = el.getAttribute("data-empresa");
       if (v && k === "email") el.innerHTML = '<a class="link-dato" href="mailto:' + esc(v) + '">' + esc(v) + "</a>";
+      else if (v && k === "telefonoDueno" && E.whatsappDueno) el.innerHTML = '<a class="link-dato" href="https://wa.me/' + esc(E.whatsappDueno) + "?text=" + encodeURIComponent("Hola Marco, quisiera hacer una consulta.") + '" target="_blank" rel="noopener noreferrer">' + esc(v) + "</a>";
       else if (v && k === "telefono" && E.whatsapp) el.innerHTML = '<a class="link-dato" href="' + linkWhatsApp("Hola Droco, quisiera hacer una consulta.") + '" target="_blank" rel="noopener noreferrer">' + esc(v) + "</a>";
       else el.innerHTML = v ? esc(v) : '<span class="pendiente">[A completar]</span>';
     });
@@ -560,7 +561,7 @@
     var barra = $(".barra-superior");
     if (barra) {
       var partes = [];
-      if (E.telefono || E.whatsapp) partes.push('<a href="' + linkWhatsApp("Hola, quisiera hacer una consulta.") + '" target="_blank" rel="noopener noreferrer">WhatsApp ' + esc(E.telefono || "") + "</a>");
+      if (E.telefono || E.whatsapp) partes.push('<a href="' + linkWhatsApp("Hola, quisiera hacer una consulta.") + '" target="_blank" rel="noopener noreferrer">WhatsApp de la fábrica ' + esc(E.telefono || "") + "</a>");
       if (E.barraSuperior) partes.push("<span>" + esc(E.barraSuperior) + "</span>");
       barra.querySelector(".container").innerHTML = partes.join("");
       barra.hidden = !partes.length;
