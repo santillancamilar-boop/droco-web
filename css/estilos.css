@@ -816,3 +816,10 @@ textarea.input { resize: vertical; }
 @media (min-width: 900px) { .seccion-mayor-grid { grid-template-columns: 1fr; gap: 26px; padding-top: 52px; padding-bottom: 52px; } }
 .seccion-mayor-texto, .seccion-mayor-envios { margin-left: auto; margin-right: auto; }
 .seccion-mayor .btn-mayor-grande { justify-self: center; }
+/* compu: la foto siempre entera en alto, pegada a la derecha; si sobra ancho, queda negro a la izquierda */
+@media (min-width: 768px) {
+  .hero { background: #0a0a0a; }
+  .hero-fondo picture { position: absolute; inset: 0; }
+  .hero-fondo img { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none; min-width: 0; object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); }
+}
