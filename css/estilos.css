@@ -829,3 +829,6 @@ textarea.input { resize: vertical; }
 .consultar-precio { display: inline-flex; flex-direction: column; line-height: 1.1; }
 .consultar-precio small { font-family: var(--font-body, inherit); font-style: normal; font-weight: 600; font-size: .62em; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); margin-top: 3px; }
 .precio-card .consultar-precio { font-size: 1rem; }
+/* Hero: somos fabricantes */
+.hero .hero-fabricantes { display: inline-block; margin: 0 0 18px; max-width: none; padding: 6px 16px 5px; background: var(--primary); color: #111; font-style: normal; font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.45rem); letter-spacing: .08em; text-transform: uppercase; transform: skewX(-12deg); }
+.hero .hero-directo { display: block; margin-top: 6px; font-style: normal; font-weight: 700; color: var(--primary); }
