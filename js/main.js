@@ -48,7 +48,7 @@
 
   // ---------- WhatsApp ----------
   function createWhatsAppLink(phone, productName, productCode) {
-    var message = "Hola, quisiera consultar por el modelo " + productName + " (" + productCode + ").";
+    var message = "Hola, quisiera consultar por el modelo " + productName + ".";
     return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
   }
   function linkMayor(p) {
@@ -285,8 +285,8 @@
     }
 
     // SEO: título y descripción de la página
-    var desc = (p.descripcion || (p.nombre + " (" + p.codigo + ") — " + CATEGORIAS[p.categoria] + " de DROCO S.R.L.")).slice(0, 155);
-    document.title = p.nombre + " (" + p.codigo + ") | DROCO S.R.L.";
+    var desc = (p.descripcion || (p.nombre + " — " + CATEGORIAS[p.categoria] + " de DROCO S.R.L.")).slice(0, 155);
+    document.title = p.nombre + " | Droco S.R.L.";
     var meta = $('meta[name="description"]'); if (meta) meta.setAttribute("content", desc);
     var ogt = $('meta[property="og:title"]'); if (ogt) ogt.setAttribute("content", p.nombre + " | DROCO S.R.L.");
     var ogi = $('meta[property="og:image"]'); if (ogi && lista(p.fotos)[0]) ogi.setAttribute("content", lista(p.fotos)[0]);
@@ -333,7 +333,6 @@
           "<div>" +
             '<div class="ficha-cat"><a href="catalogo.html">' + esc(p.tipo || "Calzado") + "</a></div>" +
             '<h1 class="display">' + esc(p.nombre) + "</h1>" +
-            '<p class="codigo">Código: <span>' + esc(p.codigo) + "</span></p>" +
             precio + version +
             (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "") +
             (p.stock ? '<p class="stock">' + esc(p.stock) + "</p>" : "") +
@@ -486,7 +485,7 @@
           (it.foto ? '<img src="' + esc(it.foto) + '" alt="">' : "<span></span>") +
           '<div class="carrito-item-info">' +
             '<a href="producto.html?m=' + encodeURIComponent(it.slug) + '" class="carrito-item-nombre">' + esc(it.nombre) + "</a>" +
-            '<span class="carrito-item-meta">' + esc(variante(it)) + " · " + esc(it.codigo) + "</span>" +
+            '<span class="carrito-item-meta">' + esc(variante(it)) + "</span>" +
             '<div class="carrito-item-acciones">' +
               '<button type="button" data-accion="menos" data-i="' + i + '" aria-label="Restar uno">−</button>' +
               '<span aria-label="Cantidad">' + it.cantidad + "</span>" +
@@ -553,7 +552,7 @@
         (email ? "Email: " + email + "\n" : "") +
         "\nProductos:\n" +
         carrito.map(function (it) {
-          return "- " + it.cantidad + " x " + it.nombre + " (" + it.codigo + ") — " + variante(it) +
+          return "- " + it.cantidad + " x " + it.nombre + " — " + variante(it) +
             (Number(it.precio) > 0 ? " — " + precioTexto(it.precio) + " c/u" : " — precio a consultar");
         }).join("\n") +
         "\n\nTotal estimado: $" + t.total.toLocaleString("es-AR") +
@@ -745,7 +744,7 @@
         "Localidad: " + (f.localidad.value.trim() || "—") + "\n\n" +
         "*DETALLE*\n" +
         (validos.length ? validos.map(function (it, i) {
-          return (i + 1) + ". " + it.p.nombre + " (" + it.p.codigo + ")\n" +
+          return (i + 1) + ". " + it.p.nombre + "\n" +
             "   " + it.talles.map(function (t) { return (esCalzado(it.p) ? "Talle " : (lista(it.p.talles).length ? "" : "Color ")) + t.talle + " x " + t.cant; }).join(" · ") + "\n" +
             "   Subtotal: " + it.sub + unidad(it.p, it.sub);
         }).join("\n") : "(todavía sin modelos)") + "\n\n" +
