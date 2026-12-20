@@ -39,7 +39,8 @@ var EMPRESA = {
     "Envíos por moto en CABA y Gran Buenos Aires: costo según la zona, a coordinar.",
     "Envíos al interior del país: se realizan por Vía Cargo y son a cargo del comprador.",
     "Sólo envíos a compras MAYORISTAS.",
-    "El costo del envío por Vía Cargo se abona al retirar la mercadería."
+    "El costo del envío por Vía Cargo se abona al retirar la mercadería.",
+    "Retiro en la fábrica: solo para compras por mayor."
   ],
 
   // Mensaje que se envía con el botón "Consulta mayorista"
