@@ -241,7 +241,7 @@ var PRODUCTOS = [
     categoria: "policial",
     tipo: "Cinto",
     descripcion: "Cinturón de poliéster de excelente calidad, práctico y versátil. Cuenta con hebilla de acetal, liviana y durable. Excelente relación precio-calidad.\n\nColores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.",
-    fotos: ["img/productos/cinto-hebilla-cintos-todos.webp", "img/productos/cinto-hebilla-negro.webp", "img/productos/cinto-hebilla-arena.webp", "img/productos/cinto-hebilla-verde.webp", "img/productos/cinto-hebilla-gris.webp"],
+    fotos: ["img/productos/cinto-hebilla-todos.webp", "img/productos/cinto-hebilla-negro.webp", "img/productos/cinto-hebilla-negro-detalle.webp", "img/productos/cinto-hebilla-arena.webp", "img/productos/cinto-hebilla-arena-detalle.webp", "img/productos/cinto-hebilla-verde.webp", "img/productos/cinto-hebilla-verde-detalle.webp", "img/productos/cinto-hebilla-gris.webp", "img/productos/cinto-hebilla-gris-detalle.webp"],
     colores: ["Negro", "Arena", "Verde", "Gris"],
     talles: ["100 cm", "120 cm", "140 cm"],
     materiales: [],
