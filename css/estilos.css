@@ -825,3 +825,7 @@ textarea.input { resize: vertical; }
 /* "Consultar por WhatsApp" arriba de "¿Necesitás cantidad?" (compu y celu) */
 .ficha .btn-wa-secundario { display: flex; justify-content: center; width: 100%; margin: 0 0 16px; }
 .ficha .caja-mayor { margin-top: 0; }
+/* Precio: solo mayorista */
+.consultar-precio { display: inline-flex; flex-direction: column; line-height: 1.1; }
+.consultar-precio small { font-family: var(--font-body, inherit); font-style: normal; font-weight: 600; font-size: .62em; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); margin-top: 3px; }
+.precio-card .consultar-precio { font-size: 1rem; }

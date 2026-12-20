@@ -73,7 +73,7 @@
         '<p class="cat">' + esc(p.tipo || "Calzado") + "</p>" +
         "<h3>" + esc(p.nombre) + "</h3>" +
         (colores ? '<ul class="colores" aria-label="Colores disponibles">' + colores + "</ul>" : "") +
-        '<p class="precio-card">' + precioTexto(p.precio) + "</p>" +
+        '<p class="precio-card"><span class="consultar-precio">Consultar precio <small>Solo mayorista</small></span></p>' +
         '<span class="ver"><span>Ver producto</span><span>' + ICONO_FLECHA + "</span></span>" +
       "</div></a>";
   }
@@ -171,7 +171,8 @@
     opciones(color, unicos([].concat.apply([], todos.map(function (p) { return lista(p.colores); }))).sort(function (a, b) { return a.localeCompare(b, "es"); }));
 
     // Rangos de precio armados según los precios cargados
-    var precios = todos.filter(tienePrecio).map(function (p) { return Number(p.precio); }).sort(function (a, b) { return a - b; });
+    // Venta solo por mayor: los precios no se muestran, así que no hay filtro ni orden por precio
+    var precios = [];
     if (precios.length >= 2) {
       var redondear = function (n) { return Math.round(n / 5000) * 5000; };
       var fmt = function (n) { return "$" + n.toLocaleString("es-AR"); };
@@ -311,7 +312,7 @@
           return '<button type="button" data-i="' + i + '" class="' + (i === 0 ? "activa" : "") + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "")
       : '<div class="galeria-principal card"></div>';
 
-    var precio = '<p class="precio">' + precioTexto(p.precio) + "</p>";
+    var precio = '<p class="precio"><span class="consultar-precio">Consultar precio <small>Solo mayorista</small></span></p>';
     var activos = productosActivos();
     var idx = activos.indexOf(p);
     var anterior = activos[(idx - 1 + activos.length) % activos.length], siguiente = activos[(idx + 1) % activos.length];
@@ -319,8 +320,8 @@
       ? '<a class="btn-borde version" href="producto.html?m=' + encodeURIComponent(p.version.slug) + '">' + esc(p.version.texto) + "</a>" : "";
     var mayor =
       '<div class="caja-mayor">' +
-        '<p class="caja-mayor-titulo display">¿Necesitás cantidad?</p>' +
-        '<p>El precio publicado es por unidad. <strong>Para precio por mayor, consultanos por WhatsApp</strong> indicando ' + (esCalzado(p) ? "talles" : (lista(p.colores).length > 1 ? "colores, medidas" : "medidas")) + ' y cantidades.</p>' +
+        '<p class="caja-mayor-titulo display">Precio mayorista</p>' +
+        '<p><strong>Vendemos únicamente por mayor.</strong> Consultanos el precio por WhatsApp indicando ' + (esCalzado(p) ? "talles" : (lista(p.colores).length > 1 ? "colores, medidas" : "medidas")) + ' y cantidades.</p>' +
         '<a class="btn btn-mayor" href="' + linkMayor(p) + '">' + ICONO_WA + " Consultar precio por mayor</a>" +
       "</div>";
 

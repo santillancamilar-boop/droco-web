@@ -22,7 +22,7 @@ var EMPRESA = {
 
   // Aviso amarillo debajo del menú (null = no se muestra)
   // ej: "Venta a fuerzas de seguridad con credencial."
-  aviso: "Precio por mayor: pedí tu cotización acá",
+  aviso: "Venta únicamente por mayor: pedí tu cotización acá",
 
   // Medios de pago (se muestran en el carrito y en el inicio). Vacío = no se muestran.
   // ej: ["Efectivo", "Transferencia bancaria", "Mercado Pago"]
@@ -36,7 +36,7 @@ var EMPRESA = {
 
   // Condiciones de venta y envío (se muestran en el inicio y en cada modelo)
   condiciones: [
-    "Catálogo orientativo: los precios pueden variar según talle, modelo y cantidad. Consultá para presupuesto final.",
+    "Venta únicamente por mayor: los precios se consultan según modelo, talle y cantidad.",
     "Envíos por moto en CABA y Gran Buenos Aires: costo según la zona, a coordinar.",
     "Envíos al interior del país: se realizan por Vía Cargo y son a cargo del comprador.",
     "Sólo envíos a compras MAYORISTAS.",
