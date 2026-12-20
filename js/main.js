@@ -320,8 +320,8 @@
       ? '<a class="btn-borde version" href="producto.html?m=' + encodeURIComponent(p.version.slug) + '">' + esc(p.version.texto) + "</a>" : "";
     var mayor =
       '<div class="caja-mayor">' +
-        '<p class="caja-mayor-titulo display">Precio mayorista</p>' +
-        '<p><strong>Vendemos únicamente por mayor.</strong> Consultanos el precio por WhatsApp indicando ' + (esCalzado(p) ? "talles" : (lista(p.colores).length > 1 ? "colores, medidas" : "medidas")) + ' y cantidades.</p>' +
+        '<p class="caja-mayor-titulo display">Precio único mayorista</p>' +
+        '<p><strong>Somos fabricantes y vendemos directo de fábrica, únicamente por mayor.</strong> Consultanos el precio por WhatsApp indicando ' + (esCalzado(p) ? "talles" : (lista(p.colores).length > 1 ? "colores, medidas" : "medidas")) + ' y cantidades.</p>' +
         '<a class="btn btn-mayor" href="' + linkMayor(p) + '">' + ICONO_WA + " Consultar precio por mayor</a>" +
       "</div>";
 
