@@ -349,7 +349,11 @@
           '<a href="producto.html?m=' + encodeURIComponent(anterior.slug) + '"><small>← Anterior</small>' + esc(anterior.nombre) + "</a>" +
           '<a href="producto.html?m=' + encodeURIComponent(siguiente.slug) + '" class="sig"><small>Siguiente →</small>' + esc(siguiente.nombre) + "</a></nav>" : "") +
       "</div>" +
-      '<div class="wa-fijo"><a class="btn-fijo-pedido" href="' + linkMayor(p) + '">' + ICONO_WA + ' Consultar precio por mayor</a></div>';
+      '<div class="wa-fijo">' +
+        (activos.length > 1 ? '<a class="fijo-flecha" href="producto.html?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Anterior: ' + esc(anterior.nombre) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>' : "") +
+        '<a class="btn-fijo-pedido" href="' + linkMayor(p) + '">' + ICONO_WA + ' Precio por mayor</a>' +
+        (activos.length > 1 ? '<a class="fijo-flecha" href="producto.html?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Siguiente: ' + esc(siguiente.nombre) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>' : "") +
+      "</div>";
 
     completarExtras();
 
