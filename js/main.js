@@ -52,7 +52,7 @@
     return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
   }
   function linkMayor(p) {
-    return "cotizacion.html?m=" + encodeURIComponent(p.slug);
+    return "cotizacion?m=" + encodeURIComponent(p.slug);
   }
   function linkWhatsApp(mensaje) {
     return "https://wa.me/" + ((window.EMPRESA && EMPRESA.whatsapp) || "") + "?text=" + encodeURIComponent(mensaje);
@@ -64,7 +64,7 @@
     var colores = lista(p.colores).map(function (c) {
       return '<li title="' + esc(c) + '" style="background:' + colorMuestra(c) + '"><span class="sr-only">' + esc(c) + "</span></li>";
     }).join("");
-    return '<a class="producto-card card revelar" href="producto.html?m=' + encodeURIComponent(p.slug) + '">' +
+    return '<a class="producto-card card revelar" href="producto?m=' + encodeURIComponent(p.slug) + '">' +
       '<div class="foto">' +
         (foto ? '<img src="' + esc(foto) + '" alt="' + esc(p.nombre + " — " + CATEGORIAS[p.categoria]) + '" loading="lazy">' : "") +
         (p.demo ? '<span class="badge-demo">Demo</span>' : "") +
@@ -281,7 +281,7 @@
     if (!p) {
       document.title = "Producto no encontrado | DROCO S.R.L.";
       raiz.innerHTML = '<div class="no-encontrado"><p class="display num">404</p><h1 class="display">Producto no encontrado</h1>' +
-        '<p>El modelo que buscás no existe o ya no está disponible.</p><a class="btn" href="catalogo.html">Ir al catálogo</a></div>';
+        '<p>El modelo que buscás no existe o ya no está disponible.</p><a class="btn" href="catalogo">Ir al catálogo</a></div>';
       return;
     }
 
@@ -294,7 +294,7 @@
 
     var fotos = lista(p.fotos);
     var wa = createWhatsAppLink((window.EMPRESA && EMPRESA.whatsapp) || "", p.nombre, p.codigo);
-    var paginaLinea = p.categoria + ".html";
+    var paginaLinea = p.categoria;
 
     function bloque(titulo, contenido) { return '<div class="dato"><h2>' + titulo + "</h2>" + contenido + "</div>"; }
     var datos = "";
@@ -317,7 +317,7 @@
     var idx = activos.indexOf(p);
     var anterior = activos[(idx - 1 + activos.length) % activos.length], siguiente = activos[(idx + 1) % activos.length];
     var version = p.version && activos.filter(function (x) { return x.slug === p.version.slug; })[0]
-      ? '<a class="btn-borde version" href="producto.html?m=' + encodeURIComponent(p.version.slug) + '">' + esc(p.version.texto) + "</a>" : "";
+      ? '<a class="btn-borde version" href="producto?m=' + encodeURIComponent(p.version.slug) + '">' + esc(p.version.texto) + "</a>" : "";
     var mayor =
       '<div class="caja-mayor">' +
         '<p class="caja-mayor-titulo display">Precio único mayorista</p>' +
@@ -328,11 +328,11 @@
     raiz.innerHTML =
       '<div class="container">' +
         '<div class="ficha">' +
-          '<div><nav class="migas" aria-label="Ruta"><a href="index.html">Inicio</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
-          '<a href="catalogo.html">Catálogo</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
+          '<div><nav class="migas" aria-label="Ruta"><a href="./">Inicio</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
+          '<a href="catalogo">Catálogo</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
           "<span>" + esc(p.nombre) + "</span></nav>" + galeria + "</div>" +
           "<div>" +
-            '<div class="ficha-cat"><a href="catalogo.html">' + esc(p.tipo || "Calzado") + "</a></div>" +
+            '<div class="ficha-cat"><a href="catalogo">' + esc(p.tipo || "Calzado") + "</a></div>" +
             '<h1 class="display">' + esc(p.nombre) + "</h1>" +
             precio + version +
             (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "") +
@@ -347,13 +347,13 @@
           '<div data-condiciones hidden><h2>Envíos y condiciones</h2><ul></ul></div>' +
         "</div>" +
         (activos.length > 1 ? '<nav class="anterior-siguiente" aria-label="Otros productos">' +
-          '<a href="producto.html?m=' + encodeURIComponent(anterior.slug) + '"><small>← Anterior</small>' + esc(anterior.nombre) + "</a>" +
-          '<a href="producto.html?m=' + encodeURIComponent(siguiente.slug) + '" class="sig"><small>Siguiente →</small>' + esc(siguiente.nombre) + "</a></nav>" : "") +
+          '<a href="producto?m=' + encodeURIComponent(anterior.slug) + '"><small>← Anterior</small>' + esc(anterior.nombre) + "</a>" +
+          '<a href="producto?m=' + encodeURIComponent(siguiente.slug) + '" class="sig"><small>Siguiente →</small>' + esc(siguiente.nombre) + "</a></nav>" : "") +
       "</div>" +
       '<div class="wa-fijo">' +
-        (activos.length > 1 ? '<a class="fijo-flecha" href="producto.html?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Anterior: ' + esc(anterior.nombre) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>' : "") +
+        (activos.length > 1 ? '<a class="fijo-flecha" href="producto?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Anterior: ' + esc(anterior.nombre) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>' : "") +
         '<a class="btn-fijo-pedido" href="' + linkMayor(p) + '">' + ICONO_WA + ' Precio por mayor</a>' +
-        (activos.length > 1 ? '<a class="fijo-flecha" href="producto.html?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Siguiente: ' + esc(siguiente.nombre) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>' : "") +
+        (activos.length > 1 ? '<a class="fijo-flecha" href="producto?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Siguiente: ' + esc(siguiente.nombre) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>' : "") +
       "</div>";
 
     completarExtras();
@@ -478,14 +478,14 @@
     var lista = $("#carrito-items");
     if (!lista) return;
     if (!carrito.length) {
-      lista.innerHTML = '<p class="carrito-vacio">Todavía no agregaste productos.<br><a href="catalogo.html">Ver catálogo</a></p>';
+      lista.innerHTML = '<p class="carrito-vacio">Todavía no agregaste productos.<br><a href="catalogo">Ver catálogo</a></p>';
     } else {
       lista.innerHTML = carrito.map(function (it, i) {
         var sub = Number(it.precio) > 0 ? precioTexto(Number(it.precio) * it.cantidad) : "Consultar";
         return '<div class="carrito-item">' +
           (it.foto ? '<img src="' + esc(it.foto) + '" alt="">' : "<span></span>") +
           '<div class="carrito-item-info">' +
-            '<a href="producto.html?m=' + encodeURIComponent(it.slug) + '" class="carrito-item-nombre">' + esc(it.nombre) + "</a>" +
+            '<a href="producto?m=' + encodeURIComponent(it.slug) + '" class="carrito-item-nombre">' + esc(it.nombre) + "</a>" +
             '<span class="carrito-item-meta">' + esc(variante(it)) + "</span>" +
             '<div class="carrito-item-acciones">' +
               '<button type="button" data-accion="menos" data-i="' + i + '" aria-label="Restar uno">−</button>' +
@@ -580,7 +580,7 @@
     var aviso = $(".aviso");
     if (aviso) {
       aviso.hidden = !E.aviso;
-      if (E.aviso) aviso.innerHTML = '<a href="cotizacion.html">' + esc(E.aviso) + " →</a>";
+      if (E.aviso) aviso.innerHTML = '<a href="cotizacion">' + esc(E.aviso) + " →</a>";
     }
     var pagos = lista(E.mediosDePago);
     $$("[data-pagos]").forEach(function (box) {
@@ -594,7 +594,7 @@
       var ul = $("ul", box); if (ul) ul.innerHTML = conds.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
     });
     $$("[data-envios-texto]").forEach(function (el) { el.textContent = E.envios || ""; el.hidden = !E.envios; });
-    $$("[data-mayorista]").forEach(function (a) { a.href = "cotizacion.html"; a.removeAttribute("target"); });
+    $$("[data-mayorista]").forEach(function (a) { a.href = "cotizacion"; a.removeAttribute("target"); });
     var mapa = $("#mapa");
     if (mapa) {
       if (E.direccion) {
