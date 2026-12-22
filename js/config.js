@@ -9,12 +9,9 @@ var EMPRESA = {
   whatsapp: "5491138726502",
   // Cómo se muestra el número en la barra de arriba. Ej: "11 1234-5678"
   telefono: "11 3872-6502",
-  // WhatsApp de Marco, dueño de Droco (se muestra en Contacto)
-  telefonoDueno: "11 5982-8558",
-  whatsappDueno: "5491159828558",
 
   email: "drocoseguridad@gmail.com",      // ej: "ventas@droco.com.ar"
-  direccion: "W. de Tata 5314, B1678CSW Caseros, Provincia de Buenos Aires",  // ej: "Calle 123, Localidad, Buenos Aires" (también se usa para el mapa)
+  direccion: "",  // la dirección no se muestra en la web
   horario: "Lunes a viernes de 8 a 14 h",    // ej: "Lunes a viernes de 8 a 17 h"
 
   // Texto de la barra negra de arriba de todo (al lado del WhatsApp)
