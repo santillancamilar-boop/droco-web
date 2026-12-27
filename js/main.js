@@ -42,6 +42,7 @@
     var n = Number(p);
     return p != null && p !== "" && n > 0 ? "$" + n.toLocaleString("es-AR") : "Consultar";
   }
+  function textoDescripcion(p) { return Array.isArray(p.descripcion) ? p.descripcion.join(". ") : (p.descripcion || ""); }
   function tienePrecio(p) { return p.precio != null && p.precio !== "" && Number(p.precio) > 0; }
 
   function productosActivos() {
@@ -162,6 +163,13 @@
     var todos = productosActivos().filter(function (p) { return !fija || p.categoria === fija; });
 
     var q = $("#f-q"), cat = $("#f-categoria"), tipo = $("#f-tipo"), precio = $("#f-precio"), talle = $("#f-talle"), color = $("#f-color"), orden = $("#f-orden");
+    // Cartel para todo el calzado (se oculta si se filtra algo que no es calzado, ej: cintos)
+    var cartel = window.EMPRESA && EMPRESA.cartelCalzado ? document.createElement("div") : null;
+    if (cartel) {
+      cartel.className = "cartel-calzado";
+      cartel.innerHTML = '<strong class="display">' + esc(EMPRESA.cartelCalzado.titulo) + "</strong><p>" + esc(EMPRESA.cartelCalzado.detalle) + "</p>";
+      $("#resultados").insertAdjacentElement("beforebegin", cartel);
+    }
     var grilla = $("#resultados"), contador = $("#contador"), limpiar = $("#limpiar"), vacio = $("#vacio");
 
     function opciones(sel, valores) {
@@ -219,7 +227,7 @@
           enRango(p, pr) &&
           (!t || lista(p.talles).indexOf(t) >= 0) &&
           (!col || lista(p.colores).some(function (x) { return normalizar(x) === col; })) &&
-          (!texto || normalizar(p.nombre).indexOf(texto) >= 0 || normalizar(p.codigo).indexOf(texto) >= 0 || normalizar(p.descripcion).indexOf(texto) >= 0);
+          (!texto || normalizar(p.nombre).indexOf(texto) >= 0 || normalizar(p.codigo).indexOf(texto) >= 0 || normalizar(textoDescripcion(p)).indexOf(texto) >= 0);
       });
       res.sort(function (a, b) { return a.nombre.localeCompare(b.nombre, "es", { numeric: true }); });
       if (orden.value === "za") res.reverse();
@@ -237,6 +245,7 @@
       grilla.innerHTML = res.map(tarjeta).join("");
       grilla.hidden = res.length === 0;
       vacio.hidden = res.length !== 0;
+      if (cartel) cartel.hidden = !res.some(esCalzado);
       contador.innerHTML = "<strong>" + res.length + "</strong> " + (res.length === 1 ? "resultado" : "resultados");
       limpiar.hidden = !(q.value || (cat && cat.value) || t || color.value || tp || pr);
       revelar(grilla);
@@ -288,7 +297,7 @@
     }
 
     // SEO: título y descripción de la página
-    var desc = (p.descripcion || (p.nombre + " — " + CATEGORIAS[p.categoria] + " de DROCO S.R.L.")).slice(0, 155);
+    var desc = (textoDescripcion(p) || (p.nombre + " — " + CATEGORIAS[p.categoria] + " de DROCO S.R.L.")).slice(0, 155);
     document.title = p.nombre + " | Droco S.R.L.";
     var meta = $('meta[name="description"]'); if (meta) meta.setAttribute("content", desc);
     var ogt = $('meta[property="og:title"]'); if (ogt) ogt.setAttribute("content", p.nombre + " | DROCO S.R.L.");
@@ -340,8 +349,9 @@
             '<div class="ficha-cat"><a href="catalogo">' + esc(p.tipo || "Calzado") + "</a></div>" +
             '<h1 class="display">' + esc(p.nombre) + "</h1>" +
             precio + version +
-            (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "") +
-            (p.tipo === "Borcego" && window.EMPRESA && EMPRESA.opcionBorcegos ? '<p class="opcion-suela">' + esc(EMPRESA.opcionBorcegos) + "</p>" : "") +
+            (Array.isArray(p.descripcion)
+              ? '<ul class="lista-tecnica descripcion-items">' + p.descripcion.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>"
+              : (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "")) +
             (p.stock ? '<p class="stock">' + esc(p.stock) + "</p>" : "") +
             '<div class="ficha-detalles">' + datos + "</div>" +
             '<a class="btn-wa btn-wa-secundario" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar por WhatsApp</a>" +

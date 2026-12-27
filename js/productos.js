@@ -8,6 +8,7 @@
    - tipo: "Borcego", "Botín", "Zapato"... (filtro "Tipo" del catálogo)
    - fotos: rutas dentro de img/productos/ (la primera es la principal)
    - colores: si lo dejás vacío, no se pide color al agregar al pedido
+   - descripcion: un texto, o una lista entre [ ] para que se vea como ítems
    - materiales, suela, caracteristicas: opcionales (vacíos = no se muestran)
    - precio: número sin puntos (ej: 66900) o null para mostrar "Consultar"
    - stock: texto que se ve en la ficha
@@ -22,7 +23,15 @@ var PRODUCTOS = [
     codigo: "ART-BOR-CLA",
     categoria: "policial",
     tipo: "Borcego",
-    descripcion: "Calzado en cuero box (1,82 mm) y cordura con EVA. Base caucho goma expansor pegada y cosida. Resistente al agua, con forrería interna absorbente y plantilla termoformada de 4,5 mm. Con puntera de acero.\n\nTalles del 36 al 47.",
+    descripcion: [
+      "Cuero box (1,82 mm) y cordura con EVA",
+      "Base expansor pegada y cosida",
+      "Puntera de acero",
+      "Resistente al agua",
+      "Forrería interna absorbente",
+      "Plantilla termoformada de 4,5 mm",
+      "Talles del 36 al 47"
+    ],
     fotos: ["img/productos/clasico.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47"],
@@ -58,7 +67,15 @@ var PRODUCTOS = [
     codigo: "ART-BOR-ELITE",
     categoria: "policial",
     tipo: "Borcego",
-    descripcion: "Calzado en cuero flor (1,8 mm) y cordura con EVA, con cierre lateral curvo de caña alta. Base caucho goma expansor, resistente al agua, forrería interior absorbente y plantilla termoformada de 4,5 mm.\n\nTalles del 36 al 47.",
+    descripcion: [
+      "Cuero flor (1,8 mm) y cordura con EVA",
+      "Cierre lateral curvo de caña alta",
+      "Base expansor",
+      "Resistente al agua",
+      "Forrería interior absorbente",
+      "Plantilla termoformada de 4,5 mm",
+      "Talles del 36 al 47"
+    ],
     fotos: ["img/productos/elite-premium.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47"],
@@ -76,7 +93,15 @@ var PRODUCTOS = [
     codigo: "ART-BOR-HEROS",
     categoria: "policial",
     tipo: "Borcego",
-    descripcion: "Calzado en cuero flor (1,82 mm) y cordura con EVA, con cierre recto. Base caucho goma expansor, resistente al agua, forrería interior absorbente y plantilla termoformada de 4,5 mm.\n\nTalles del 36 al 47.",
+    descripcion: [
+      "Cuero flor (1,82 mm) y cordura con EVA",
+      "Cierre recto",
+      "Base expansor",
+      "Resistente al agua",
+      "Forrería interior absorbente",
+      "Plantilla termoformada de 4,5 mm",
+      "Talles del 36 al 47"
+    ],
     fotos: ["img/productos/heros.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47"],
@@ -94,7 +119,15 @@ var PRODUCTOS = [
     codigo: "ART-BOR-CRONOS",
     categoria: "policial",
     tipo: "Borcego",
-    descripcion: "Calzado en cuero flor (1,82 mm) y cordura con EVA, con cierre recto. Base caucho goma expansor, resistente al agua, forrería interior absorbente y plantilla termoformada de 4,5 mm.\n\nTalles del 36 al 47.",
+    descripcion: [
+      "Cuero flor (1,82 mm) y cordura con EVA",
+      "Cierre recto",
+      "Base expansor",
+      "Resistente al agua",
+      "Forrería interior absorbente",
+      "Plantilla termoformada de 4,5 mm",
+      "Talles del 36 al 47"
+    ],
     fotos: ["img/productos/cronos.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47"],
@@ -112,7 +145,16 @@ var PRODUCTOS = [
     codigo: "ART-BOR-APOLO",
     categoria: "policial",
     tipo: "Borcego",
-    descripcion: "Calzado de cuero vacuno flor (1,8–2 mm), base caucho goma expansor. Cuenta con forrería doble, fuelle para mayor flexibilidad, ojalillos resistentes y puntera termoformada con talonera reforzada. Incluye cordones con alma (21 hilos) de hasta 180 cm.\n\nEl borcego Apolo cuenta con una versión ecológica, seleccionala desde el botón debajo del precio al abrir el borcego.",
+    descripcion: [
+      "Cuero vacuno flor (1,8–2 mm)",
+      "Base expansor",
+      "Forrería doble",
+      "Fuelle para mayor flexibilidad",
+      "Ojalillos resistentes",
+      "Puntera termoformada y talonera reforzada",
+      "Cordones con alma (21 hilos) de hasta 180 cm",
+      "También hay versión ecológica: tocá el botón debajo del precio"
+    ],
     fotos: ["img/productos/apolo.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"],
@@ -131,7 +173,14 @@ var PRODUCTOS = [
     codigo: "ART-BOR-COSTS",
     categoria: "policial",
     tipo: "Borcego",
-    descripcion: "Calzado con cordura antidesgarro y cuero ecológico con EVA. Puntera y talonera reforzadas, base expansor PVC pegada, ojalillos de ala ancha y cordones reforzados. Resistente al agua.",
+    descripcion: [
+      "Cordura antidesgarro y cuero ecológico con EVA",
+      "Base expansor PVC pegada",
+      "Puntera y talonera reforzadas",
+      "Ojalillos de ala ancha",
+      "Cordones reforzados",
+      "Resistente al agua"
+    ],
     fotos: ["img/productos/costurado.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"],
@@ -149,7 +198,13 @@ var PRODUCTOS = [
     codigo: "ART-BOT-PVC",
     categoria: "industrial",
     tipo: "Botín",
-    descripcion: "Cuero descarne pegado. Punta acero.",
+    descripcion: [
+      "Basado en el modelo Apolo, para uso intensivo",
+      "Base expansor PVC",
+      "Materiales y procesos de menor impacto ambiental",
+      "Mismas características que el Apolo estándar, salvo el cuero vacuno",
+      "Para ver la versión estándar, tocá el botón debajo del precio"
+    ],
     fotos: ["img/productos/botin-suela-pvc-2.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"],
