@@ -437,6 +437,30 @@
     });
   }
 
+  // ---------- Outlet: consulta por WhatsApp ----------
+  function iniciarOutlet() {
+    var form = $("#form-outlet");
+    if (!form) return;
+    var f = form.elements;
+    var calzado = productosActivos().filter(esCalzado);
+    function opciones(sel, valores) {
+      valores.forEach(function (v) { sel.insertAdjacentHTML("beforeend", '<option value="' + esc(v) + '">' + esc(v) + "</option>"); });
+    }
+    opciones(f.modelo, calzado.map(function (p) { return p.nombre; }).sort(function (a, b) { return a.localeCompare(b, "es"); }));
+    opciones(f.talle, ordenarTalles(unicos([].concat.apply([], calzado.map(function (p) { return lista(p.talles); })))));
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nombre = f.nombre.value.trim(), n = parseInt(f.cantidad.value, 10);
+      var texto = "Hola Droco" + (nombre ? ", soy " + nombre : "") + ". Quisiera consultar por el OUTLET (borcegos con fallas).\n\n" +
+        "Modelo: " + (f.modelo.value || "cualquiera") + "\n" +
+        "Talle: " + (f.talle.value || "cualquiera") + "\n" +
+        "Cantidad: " + (n > 0 ? n + (n === 1 ? " par" : " pares") : "a definir") + "\n\n" +
+        "¿Qué tienen disponible, qué falla tiene y qué precio?";
+      window.open(linkWhatsApp(texto), "_blank", "noopener");
+      $(".ok", form).classList.add("visible");
+    });
+  }
+
   // ---------- Carrito de pedido (se guarda en el navegador) ----------
   var CARRITO_KEY = "droco-carrito";
   var carrito = [];
@@ -844,6 +868,7 @@
     iniciarCatalogo();
     iniciarFicha();
     iniciarContacto();
+    iniciarOutlet();
     iniciarCotizacion();
     revelar();
   });
