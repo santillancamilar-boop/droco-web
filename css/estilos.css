@@ -519,12 +519,6 @@ textarea.input { resize: vertical; }
 .btn-wa-secundario { min-height: 48px; margin-top: 14px; font-size: 1rem; background: transparent; border: 1px solid var(--whatsapp); color: var(--whatsapp); }
 .btn-wa-secundario:hover { background: var(--whatsapp); color: #fff; filter: none; }
 
-.anterior-siguiente { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 32px; }
-.anterior-siguiente a { padding: 14px 16px; border: 1px solid var(--border); border-radius: 4px; font-weight: 600; transition: border-color .2s; }
-.anterior-siguiente a:hover { border-color: var(--primary); }
-.anterior-siguiente small { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); }
-.anterior-siguiente .sig { text-align: right; }
-@media (max-width: 1023px) { .anterior-siguiente { padding-bottom: 88px; } }
 
 .hero-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
 .hero-botones .btn { margin-top: 0; }
@@ -845,13 +839,22 @@ textarea.input { resize: vertical; }
 @media (min-width: 640px) { .outlet-consulta .ancho { grid-column: 1 / -1; } }
 #form-outlet { scroll-margin-top: 130px; }
 
-/* Flechas para pasar de modelo, abajo de la foto */
-.pasar-modelo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.pasar-modelo a { display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--background-secondary); font-weight: 600; line-height: 1.2; transition: border-color .2s; }
-.pasar-modelo a:hover, .pasar-modelo a:active { border-color: var(--primary); }
-.pasar-modelo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
-.pasar-modelo svg { flex-shrink: 0; width: 24px; height: 24px; color: var(--primary); }
-.pasar-modelo .sig { justify-content: flex-end; text-align: right; }
+/* Flechas para pasar de modelo: a los costados de la página, con el nombre al pasar el mouse.
+   En celular se usan las de la barra de abajo. */
+.pasar-modelo { display: none; }
+@media (min-width: 1024px) {
+  [data-ficha] > .container { padding-left: 84px; padding-right: 84px; }
+  .pasar-modelo { display: block; }
+  .pasar-modelo a { position: fixed; top: 50%; z-index: 30; display: flex; align-items: center; justify-content: center; width: 52px; height: 84px; margin-top: -42px; border: 1px solid var(--border); background: var(--background-secondary); color: var(--primary); transition: background .2s, color .2s; }
+  .pasar-modelo .ant { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+  .pasar-modelo .sig { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+  .pasar-modelo svg { width: 30px; height: 30px; }
+  .pasar-modelo a:hover, .pasar-modelo a:focus-visible { background: var(--primary); color: #111; }
+  .pasar-modelo span { position: absolute; top: 50%; transform: translateY(-50%); padding: 10px 16px; border-radius: 4px; background: var(--primary); color: #111; font-weight: 700; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+  .pasar-modelo .ant span { left: calc(100% + 8px); }
+  .pasar-modelo .sig span { right: calc(100% + 8px); }
+  .pasar-modelo a:hover span, .pasar-modelo a:focus-visible span { opacity: 1; visibility: visible; }
+}
 
 .opcion-suela { margin-top: 16px; padding: 12px 16px; border-left: 4px solid var(--primary); background: rgba(245,196,0,.08); font-weight: 600; }
 

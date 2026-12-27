@@ -335,9 +335,7 @@
           '<div><nav class="migas" aria-label="Ruta"><a href="./">Inicio</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
           '<a href="catalogo">Catálogo</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
           "<span>" + esc(p.nombre) + "</span></nav>" +
-          galeria + (activos.length > 1 ? '<nav class="pasar-modelo" aria-label="Pasar de modelo">' +
-            '<a href="producto?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Modelo anterior: ' + esc(anterior.nombre) + '">' + FLECHA_IZQ + "<span>" + esc(anterior.nombre.replace(/^Borcego /, "")) + "</span></a>" +
-            '<a class="sig" href="producto?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Modelo siguiente: ' + esc(siguiente.nombre) + '"><span>' + esc(siguiente.nombre.replace(/^Borcego /, "")) + "</span>" + ICONO_FLECHA + "</a></nav>" : "") + "</div>" +
+          galeria + "</div>" +
           "<div>" +
             '<div class="ficha-cat"><a href="catalogo">' + esc(p.tipo || "Calzado") + "</a></div>" +
             '<h1 class="display">' + esc(p.nombre) + "</h1>" +
@@ -354,9 +352,9 @@
           '<div data-pagos hidden><h2>Medios de pago</h2><ul></ul></div>' +
           '<div data-condiciones hidden><h2>Envíos y condiciones</h2><ul></ul></div>' +
         "</div>" +
-        (activos.length > 1 ? '<nav class="anterior-siguiente" aria-label="Otros productos">' +
-          '<a href="producto?m=' + encodeURIComponent(anterior.slug) + '"><small>← Anterior</small>' + esc(anterior.nombre) + "</a>" +
-          '<a href="producto?m=' + encodeURIComponent(siguiente.slug) + '" class="sig"><small>Siguiente →</small>' + esc(siguiente.nombre) + "</a></nav>" : "") +
+        (activos.length > 1 ? '<nav class="pasar-modelo" aria-label="Pasar de modelo">' +
+          '<a class="ant" href="producto?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Modelo anterior: ' + esc(anterior.nombre) + '">' + FLECHA_IZQ + "<span>" + esc(anterior.nombre) + "</span></a>" +
+          '<a class="sig" href="producto?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Modelo siguiente: ' + esc(siguiente.nombre) + '">' + ICONO_FLECHA + "<span>" + esc(siguiente.nombre) + "</span></a></nav>" : "") +
       "</div>" +
       '<div class="wa-fijo">' +
         (activos.length > 1 ? '<a class="fijo-flecha" href="producto?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Anterior: ' + esc(anterior.nombre) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>' : "") +
