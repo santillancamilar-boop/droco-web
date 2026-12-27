@@ -335,9 +335,9 @@
           '<div><nav class="migas" aria-label="Ruta"><a href="./">Inicio</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
           '<a href="catalogo">Catálogo</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
           "<span>" + esc(p.nombre) + "</span></nav>" +
-          (activos.length > 1 ? '<nav class="pasar-modelo" aria-label="Pasar de modelo">' +
+          galeria + (activos.length > 1 ? '<nav class="pasar-modelo" aria-label="Pasar de modelo">' +
             '<a href="producto?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Modelo anterior: ' + esc(anterior.nombre) + '">' + FLECHA_IZQ + "<span>" + esc(anterior.nombre.replace(/^Borcego /, "")) + "</span></a>" +
-            '<a class="sig" href="producto?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Modelo siguiente: ' + esc(siguiente.nombre) + '"><span>' + esc(siguiente.nombre.replace(/^Borcego /, "")) + "</span>" + ICONO_FLECHA + "</a></nav>" : "") + galeria + "</div>" +
+            '<a class="sig" href="producto?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Modelo siguiente: ' + esc(siguiente.nombre) + '"><span>' + esc(siguiente.nombre.replace(/^Borcego /, "")) + "</span>" + ICONO_FLECHA + "</a></nav>" : "") + "</div>" +
           "<div>" +
             '<div class="ficha-cat"><a href="catalogo">' + esc(p.tipo || "Calzado") + "</a></div>" +
             '<h1 class="display">' + esc(p.nombre) + "</h1>" +

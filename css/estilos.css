@@ -845,8 +845,8 @@ textarea.input { resize: vertical; }
 @media (min-width: 640px) { .outlet-consulta .ancho { grid-column: 1 / -1; } }
 #form-outlet { scroll-margin-top: 130px; }
 
-/* Flechas para pasar de modelo, arriba de la foto */
-.pasar-modelo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+/* Flechas para pasar de modelo, abajo de la foto */
+.pasar-modelo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .pasar-modelo a { display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--background-secondary); font-weight: 600; line-height: 1.2; transition: border-color .2s; }
 .pasar-modelo a:hover, .pasar-modelo a:active { border-color: var(--primary); }
 .pasar-modelo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
