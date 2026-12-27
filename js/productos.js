@@ -185,7 +185,7 @@ var PRODUCTOS = [
     codigo: "ART-BOR-APOLO-ECO",
     categoria: "policial",
     tipo: "Borcego",
-    descripcion: "Basado en el modelo Apolo, mantiene la resistencia, comodidad y prestaciones para uso intensivo. Base expasor PVC\n\nEsta versión incorpora materiales y/o procesos de menor impacto ambiental, priorizando durabilidad y desempeño.\n\nEl borcego Apolo Eco cuenta con una versión estándar. Podés seleccionarla desde el botón ubicado debajo del precio al abrir el producto. Sus características son las mismas que las del borcego estándar, con excepción del cuero vacuno. El resto de las especificaciones puede consultarse en la sección del borcego estándar.",
+    descripcion: "Basado en el modelo Apolo, mantiene la resistencia, comodidad y prestaciones para uso intensivo. Base expansor PVC\n\nEsta versión incorpora materiales y/o procesos de menor impacto ambiental, priorizando durabilidad y desempeño.\n\nEl borcego Apolo Eco cuenta con una versión estándar. Podés seleccionarla desde el botón ubicado debajo del precio al abrir el producto. Sus características son las mismas que las del borcego estándar, con excepción del cuero vacuno. El resto de las especificaciones puede consultarse en la sección del borcego estándar.",
     fotos: ["img/productos/apolo-eco.webp"],
     colores: [],
     talles: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"],
