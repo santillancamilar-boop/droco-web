@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outlet de borcegos con fallas | DROCO S.R.L.</title>
-<meta name="description" content="Outlet de fábrica DROCO: borcegos con fallas de fabricación, modelos varios y talles varios. Consultá por WhatsApp qué hay disponible.">
+<meta name="description" content="Outlet de fábrica DROCO: borcegos con fallas de fabricación, modelos varios y talles varios. Venta por par o por mayor, sin cambio. Consultá por WhatsApp qué hay disponible.">
 <meta name="theme-color" content="#111111">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="DROCO S.R.L.">
 <meta property="og:title" content="Outlet de borcegos con fallas | DROCO S.R.L.">
-<meta property="og:description" content="Outlet de fábrica DROCO: borcegos con fallas de fabricación, modelos varios y talles varios. Consultá por WhatsApp qué hay disponible.">
+<meta property="og:description" content="Outlet de fábrica DROCO: borcegos con fallas de fabricación, modelos varios y talles varios. Venta por par o por mayor, sin cambio. Consultá por WhatsApp qué hay disponible.">
 <meta property="og:image" content="https://drocoborcegos.com/img/hero.jpg">
 <link rel="canonical" href="https://drocoborcegos.com/outlet">
 
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css?v=202612272010">
+<link rel="stylesheet" href="css/estilos.css?v=202612272045">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -35,13 +35,17 @@
   <div class="menu-movil"><div><nav class="container" aria-label="Menú móvil"><a href="./">Inicio</a><a href="catalogo">Catálogo</a><a href="outlet" class="activo" aria-current="page">Outlet</a><a href="cotizacion">Cotización</a><a href="contacto">Contacto</a></nav></div></div>
 </header>
 <main id="contenido">
-<div class="aviso" hidden></div>
+<div class="aviso" data-propio><a href="#form-outlet">Outlet: venta por par o por mayor. Sin cambio →</a></div>
 <section class="encabezado"><div class="franjas" aria-hidden="true"><span></span><span></span></div><div class="container revelar"><h1 class="display"><span class="chico">Borcegos con fallas</span><span class="grande">Outlet</span></h1><span class="rayas" aria-hidden="true"></span><p>Modelos varios y talles varios, directo de fábrica.</p></div></section>
 <section class="pasos-seccion">
   <div class="container">
     <div class="nota-mayor"><p><strong>¿Qué es el outlet?</strong> Son borcegos nuevos que salieron de fábrica con alguna falla. Lo que hay cambia seguido, por eso no publicamos una lista: decinos qué buscás y te contamos qué hay, qué falla tiene y el precio.</p></div>
+    <div class="outlet-datos">
+      <div class="card revelar"><h2 class="display">Fallas más comunes</h2><ul class="lista-tecnica"><li>Forrería distinta</li><li>Talones con defectos</li><li>Cuero con grietas</li></ul><p>Pueden estar en cualquiera de los modelos.</p></div>
+      <div class="card revelar"><h2 class="display">Cómo se vende</h2><ul class="lista-tecnica"><li>Por par o por mayor, como prefieras</li><li>Modelos varios y talles varios</li><li><strong>Sin cambio</strong></li></ul><p>Antes de comprar, preguntanos qué falla tiene el par que te interesa.</p></div>
+    </div>
     <ol class="pasos">
-      <li class="card revelar"><span class="paso-num display">01</span><h3>Decinos qué buscás</h3><p>Elegí modelo, talle y cantidad. Si te da lo mismo, dejá “Cualquiera”.</p></li>
+      <li class="card revelar"><span class="paso-num display">01</span><h3>Decinos qué buscás</h3><p>Elegí si es por par o por mayor, modelo, talle y cantidad. Si te da lo mismo, dejá “Cualquiera”.</p></li>
       <li class="card revelar"><span class="paso-num display">02</span><h3>Te decimos qué hay</h3><p>Te respondemos por WhatsApp con los pares disponibles, la falla y el precio.</p></li>
       <li class="card revelar"><span class="paso-num display">03</span><h3>Coordinamos la entrega</h3><p>Si te sirve, arreglamos el pago y el retiro o el envío.</p></li>
     </ol>
@@ -51,10 +55,11 @@
   <form id="form-outlet" class="card formulario revelar" novalidate>
     <h2 class="display">Consultá el outlet</h2>
     <div class="fila">
+      <div><label class="label" for="o-compra">Compra</label><select id="o-compra" name="compra" class="input"><option value="por par">Por par</option><option value="por mayor">Por mayor</option></select></div>
       <div><label class="label" for="o-modelo">Modelo</label><select id="o-modelo" name="modelo" class="input"><option value="">Cualquiera</option></select></div>
       <div><label class="label" for="o-talle">Talle</label><select id="o-talle" name="talle" class="input"><option value="">Cualquiera</option></select></div>
-      <div><label class="label" for="o-cantidad">Cantidad de pares</label><input id="o-cantidad" name="cantidad" type="number" min="1" step="1" inputmode="numeric" class="input" placeholder="Ej: 10"></div>
-      <div><label class="label" for="o-nombre">Tu nombre</label><input id="o-nombre" name="nombre" class="input" autocomplete="name"></div>
+      <div><label class="label" for="o-cantidad">Cantidad de pares</label><input id="o-cantidad" name="cantidad" type="number" min="1" step="1" inputmode="numeric" class="input" placeholder="Ej: 1"></div>
+      <div class="ancho"><label class="label" for="o-nombre">Tu nombre</label><input id="o-nombre" name="nombre" class="input" autocomplete="name"></div>
     </div>
     <button type="submit" class="btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 9.44 9.45c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.32 11.32 0 0 0 5.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05"/></svg> Consultar por WhatsApp</button>
     <p class="ok" role="status">✓ Abrimos WhatsApp con tu consulta. Solo falta tocar “Enviar”.</p>
@@ -70,8 +75,8 @@
   <p class="copy">© <span data-anio>2026</span> DROCO S.R.L. Todos los derechos reservados.</p>
 </footer>
 <a class="wa-flotante" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 9.44 9.45c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.32 11.32 0 0 0 5.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05"/></svg></a>
-<script src="js/config.js?v=202612221823"></script>
+<script src="js/config.js?v=202612272045"></script>
 <script src="js/productos.js?v=202612272000"></script>
-<script src="js/main.js?v=202612272010"></script>
+<script src="js/main.js?v=202612272045"></script>
 </body>
 </html>

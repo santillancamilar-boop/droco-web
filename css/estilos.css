@@ -837,3 +837,20 @@ textarea.input { resize: vertical; }
 .outlet-consulta { padding-bottom: 56px; }
 .outlet-consulta .formulario { max-width: 760px; margin: 0 auto; }
 .outlet-consulta h2 { font-size: 2.2rem; }
+.outlet-datos { display: grid; gap: 16px; }
+.outlet-datos .card { padding: 24px; }
+.outlet-datos h2 { font-size: 1.8rem; margin-bottom: 14px; }
+.outlet-datos .card > p { margin-top: 12px; color: var(--muted); }
+@media (min-width: 768px) { .outlet-datos { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) { .outlet-consulta .ancho { grid-column: 1 / -1; } }
+#form-outlet { scroll-margin-top: 130px; }
+
+/* Flechas para pasar de modelo, arriba de la foto */
+.pasar-modelo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.pasar-modelo a { display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--background-secondary); font-weight: 600; line-height: 1.2; transition: border-color .2s; }
+.pasar-modelo a:hover, .pasar-modelo a:active { border-color: var(--primary); }
+.pasar-modelo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
+.pasar-modelo svg { flex-shrink: 0; width: 24px; height: 24px; color: var(--primary); }
+.pasar-modelo .sig { justify-content: flex-end; text-align: right; }
+
+.opcion-suela { margin-top: 16px; padding: 12px 16px; border-left: 4px solid var(--primary); background: rgba(245,196,0,.08); font-weight: 600; }

@@ -17,6 +17,8 @@
   var ICONO_FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
   var ICONO_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.31l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 9.44 9.45c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.32 11.32 0 0 0 5.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05"/></svg>';
 
+  var FLECHA_IZQ = ICONO_FLECHA.replace("m9 18 6-6-6-6", "m15 18-6-6 6-6");
+
   // ---------- Utilidades ----------
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
@@ -313,7 +315,9 @@
       : '<div class="galeria-principal card"></div>';
 
     var precio = '<p class="precio"><span class="consultar-precio">Consultar precio <small>Solo mayorista</small></span></p>';
+    // Mismo orden que la página principal: primero los destacados, después el resto
     var activos = productosActivos();
+    activos = activos.filter(function (x) { return x.destacado; }).concat(activos.filter(function (x) { return !x.destacado; }));
     var idx = activos.indexOf(p);
     var anterior = activos[(idx - 1 + activos.length) % activos.length], siguiente = activos[(idx + 1) % activos.length];
     var version = p.version && activos.filter(function (x) { return x.slug === p.version.slug; })[0]
@@ -330,12 +334,16 @@
         '<div class="ficha">' +
           '<div><nav class="migas" aria-label="Ruta"><a href="./">Inicio</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
           '<a href="catalogo">Catálogo</a>' + ICONO_FLECHA.replace('stroke-width="3"', 'stroke-width="2" width="14" height="14"') +
-          "<span>" + esc(p.nombre) + "</span></nav>" + galeria + "</div>" +
+          "<span>" + esc(p.nombre) + "</span></nav>" +
+          (activos.length > 1 ? '<nav class="pasar-modelo" aria-label="Pasar de modelo">' +
+            '<a href="producto?m=' + encodeURIComponent(anterior.slug) + '" aria-label="Modelo anterior: ' + esc(anterior.nombre) + '">' + FLECHA_IZQ + "<span>" + esc(anterior.nombre.replace(/^Borcego /, "")) + "</span></a>" +
+            '<a class="sig" href="producto?m=' + encodeURIComponent(siguiente.slug) + '" aria-label="Modelo siguiente: ' + esc(siguiente.nombre) + '"><span>' + esc(siguiente.nombre.replace(/^Borcego /, "")) + "</span>" + ICONO_FLECHA + "</a></nav>" : "") + galeria + "</div>" +
           "<div>" +
             '<div class="ficha-cat"><a href="catalogo">' + esc(p.tipo || "Calzado") + "</a></div>" +
             '<h1 class="display">' + esc(p.nombre) + "</h1>" +
             precio + version +
             (p.descripcion ? '<p class="descripcion">' + esc(p.descripcion) + "</p>" : "") +
+            (p.tipo === "Borcego" && window.EMPRESA && EMPRESA.opcionBorcegos ? '<p class="opcion-suela">' + esc(EMPRESA.opcionBorcegos) + "</p>" : "") +
             (p.stock ? '<p class="stock">' + esc(p.stock) + "</p>" : "") +
             '<div class="ficha-detalles">' + datos + "</div>" +
             '<a class="btn-wa btn-wa-secundario" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + ICONO_WA + " Consultar por WhatsApp</a>" +
@@ -357,6 +365,18 @@
       "</div>";
 
     completarExtras();
+
+    // Pasar de modelo más rápido: se adelantan las fotos de los vecinos y sirven las flechas del teclado
+    if (activos.length > 1) {
+      window.addEventListener("load", function () {
+        [siguiente, anterior].forEach(function (x) { if (lista(x.fotos)[0]) new Image().src = lista(x.fotos)[0]; });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || $(".lightbox").classList.contains("abierto")) return;
+        if (e.key === "ArrowRight") location.href = "producto?m=" + encodeURIComponent(siguiente.slug);
+        if (e.key === "ArrowLeft") location.href = "producto?m=" + encodeURIComponent(anterior.slug);
+      });
+    }
 
     // Relacionados
     var otros = productosActivos().filter(function (x) { return x.tipo === p.tipo && x.slug !== p.slug; }).slice(0, 4);
@@ -452,6 +472,7 @@
       e.preventDefault();
       var nombre = f.nombre.value.trim(), n = parseInt(f.cantidad.value, 10);
       var texto = "Hola Droco" + (nombre ? ", soy " + nombre : "") + ". Quisiera consultar por el OUTLET (borcegos con fallas).\n\n" +
+        "Compra: " + f.compra.value + "\n" +
         "Modelo: " + (f.modelo.value || "cualquiera") + "\n" +
         "Talle: " + (f.talle.value || "cualquiera") + "\n" +
         "Cantidad: " + (n > 0 ? n + (n === 1 ? " par" : " pares") : "a definir") + "\n\n" +
@@ -603,8 +624,9 @@
     }
     var aviso = $(".aviso");
     if (aviso) {
-      aviso.hidden = !E.aviso;
-      if (E.aviso) aviso.innerHTML = '<a href="cotizacion">' + esc(E.aviso) + " →</a>";
+      var propio = aviso.hasAttribute("data-propio"); // la página trae su propio aviso (ej: Outlet)
+      aviso.hidden = !propio && !E.aviso;
+      if (E.aviso && !propio) aviso.innerHTML = '<a href="cotizacion">' + esc(E.aviso) + " →</a>";
     }
     var pagos = lista(E.mediosDePago);
     $$("[data-pagos]").forEach(function (box) {

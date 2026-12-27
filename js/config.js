@@ -39,6 +39,9 @@ var EMPRESA = {
     "Retiro en la fábrica, a coordinar."
   ],
 
+  // Opción que se muestra en todos los borcegos (null = no se muestra)
+  opcionBorcegos: "Con suela Vibram: $5.000 más por par.",
+
   // Mensaje que se envía con el botón "Consulta mayorista"
   mensajeMayorista: "Hola Droco, quisiera consultar el precio por mayor. Modelos, talles y cantidades: "
 };
