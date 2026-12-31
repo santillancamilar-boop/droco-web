@@ -38,7 +38,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 49500,
+    precio: null,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -82,7 +82,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 66900,
+    precio: null,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -108,7 +108,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 69900,
+    precio: 49800,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -134,7 +134,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 63900,
+    precio: 49800,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -161,7 +161,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 66900,
+    precio: 52445,
     stock: "Stock a confirmar según talle y cantidad.",
     version: { slug: "borcego-apolo-eco", texto: "♻️ Ver versión ecológica" },
     destacado: true,
@@ -187,7 +187,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 43500,
+    precio: null,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: true,
     activo: true
@@ -211,7 +211,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 29500,
+    precio: 18200,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: false,
     activo: true
@@ -229,7 +229,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: null,
+    precio: 28694,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: false,
     activo: true
@@ -247,7 +247,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 53900,
+    precio: 46666,
     stock: "Stock a confirmar.",
     version: { slug: "borcego-apolo", texto: "Ver versión estándar" },
     destacado: false,
@@ -266,7 +266,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 10900,
+    precio: null,
     stock: "Stock a confirmar según color, medida y cantidad.",
     destacado: false,
     activo: true
@@ -284,7 +284,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 6900,
+    precio: null,
     stock: "Stock a confirmar según medida y cantidad.",
     destacado: false,
     activo: true
@@ -302,7 +302,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 9900,
+    precio: null,
     stock: "Stock a confirmar según color, medida y cantidad.",
     destacado: false,
     activo: true

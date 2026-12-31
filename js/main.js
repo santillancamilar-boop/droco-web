@@ -43,6 +43,11 @@
     return p != null && p !== "" && n > 0 ? "$" + n.toLocaleString("es-AR") : "Consultar";
   }
   function textoDescripcion(p) { return Array.isArray(p.descripcion) ? p.descripcion.join(". ") : (p.descripcion || ""); }
+  // Precio mayorista si está cargado; si no, "Consultar precio"
+  function precioMayor(p) {
+    return tienePrecio(p) ? '<span class="consultar-precio">' + precioTexto(p.precio) + ' <small>Precio mayorista</small></span>'
+      : '<span class="consultar-precio">Consultar precio <small>Solo mayorista</small></span>';
+  }
   function tienePrecio(p) { return p.precio != null && p.precio !== "" && Number(p.precio) > 0; }
 
   function productosActivos() {
@@ -76,7 +81,7 @@
         '<p class="cat">' + esc(p.tipo || "Calzado") + "</p>" +
         "<h3>" + esc(p.nombre) + "</h3>" +
         (colores ? '<ul class="colores" aria-label="Colores disponibles">' + colores + "</ul>" : "") +
-        '<p class="precio-card"><span class="consultar-precio">Consultar precio <small>Solo mayorista</small></span></p>' +
+        '<p class="precio-card">' + precioMayor(p) + '</p>' +
         '<span class="ver"><span>Ver producto</span><span>' + ICONO_FLECHA + "</span></span>" +
       "</div></a>";
   }
@@ -323,7 +328,7 @@
           return '<button type="button" data-i="' + i + '" class="' + (i === 0 ? "activa" : "") + '" aria-label="Ver foto ' + (i + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "")
       : '<div class="galeria-principal card"></div>';
 
-    var precio = '<p class="precio"><span class="consultar-precio">Consultar precio <small>Solo mayorista</small></span></p>';
+    var precio = '<p class="precio">' + precioMayor(p) + '</p>';
     // Mismo orden que la página principal: primero los destacados, después el resto
     var activos = productosActivos();
     activos = activos.filter(function (x) { return x.destacado; }).concat(activos.filter(function (x) { return !x.destacado; }));
