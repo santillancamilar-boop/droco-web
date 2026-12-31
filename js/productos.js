@@ -56,7 +56,7 @@ var PRODUCTOS = [
     materiales: [],
     suela: "",
     caracteristicas: [],
-    precio: 28694,
+    precio: 26694,
     stock: "Stock a confirmar según talle y cantidad.",
     destacado: false,
     activo: true
